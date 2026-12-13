@@ -1,6 +1,10 @@
-*.js
-!jest.config.js
+/bin/*.js
+/lib/*.js
 *.d.ts
 node_modules
 cdk.out
 .cdk.staging
+.DS_Store
+web/storia/
+web/history/
+web/weekly-study-*

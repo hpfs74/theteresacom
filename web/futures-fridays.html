@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌍 Fridays for Future — Study Materials</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f4f8; color: #333; }
+
+  .tabs { display: flex; justify-content: center; gap: 10px; padding: 20px; background: #2c3e50; flex-wrap: wrap; }
+  .tab { padding: 12px 24px; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600; color: white; background: rgba(255,255,255,0.15); transition: all 0.3s; }
+  .tab:hover { background: rgba(255,255,255,0.25); }
+  .tab.active { background: #27ae60; }
+
+  h1 { text-align: center; padding: 20px; background: #2c3e50; color: white; margin: 0; font-size: 28px; }
+  h1 span { font-size: 36px; }
+
+  .section { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .mindmap { padding: 20px; }
+  .topic-card { background: white; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-left: 6px solid #27ae60; }
+  .topic-title { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .topic-title .emoji { font-size: 32px; }
+
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .info-box { background: #f8f9fa; border-radius: 10px; padding: 14px; }
+  .info-box .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #888; font-weight: 600; }
+  .info-box .value { font-size: 15px; font-weight: 600; margin-top: 4px; }
+  .info-box .detail { font-size: 13px; color: #666; margin-top: 2px; }
+
+  .fun-fact { background: #fff3cd; border-radius: 10px; padding: 14px; margin-top: 12px; font-size: 14px; }
+  .fun-fact::before { content: "💡 "; }
+
+  .pro-contra { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .pro-box { background: #d5f5e3; border-radius: 12px; padding: 16px; }
+  .contra-box { background: #fadbd8; border-radius: 12px; padding: 16px; }
+  .pro-box::before { content: "✅ PRO — "; font-weight: 700; }
+  .contra-box::before { content: "❌ CONTRA — "; font-weight: 700; }
+
+  .flashcards { display: flex; flex-direction: column; align-items: center; padding: 30px 20px; }
+  .card-counter { font-size: 14px; color: #888; margin-bottom: 10px; }
+  .card-category { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #888; margin-bottom: 10px; font-weight: 600; }
+
+  .flashcard { width: 100%; max-width: 500px; height: 280px; perspective: 1000px; cursor: pointer; margin-bottom: 20px; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+  .flashcard-front { background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%); color: white; }
+  .flashcard-front .question { font-size: 20px; font-weight: 600; line-height: 1.4; }
+  .flashcard-front .hint { font-size: 13px; opacity: 0.7; margin-top: 15px; }
+  .flashcard-back { background: white; transform: rotateY(180deg); }
+  .flashcard-back .answer { font-size: 24px; font-weight: 700; color: #2c3e50; }
+  .flashcard-back .extra { font-size: 14px; color: #666; margin-top: 10px; line-height: 1.5; }
+
+  .card-nav { display: flex; gap: 12px; align-items: center; }
+  .card-btn { padding: 12px 28px; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.2s; }
+  .card-btn.prev { background: #ecf0f1; color: #2c3e50; }
+  .card-btn.next { background: #27ae60; color: white; }
+  .card-btn:hover { transform: scale(1.05); }
+  .card-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .shuffle-btn { margin-top: 15px; padding: 10px 20px; border: 2px solid #ddd; border-radius: 20px; background: white; cursor: pointer; font-size: 14px; }
+  .shuffle-btn:hover { border-color: #27ae60; }
+
+  .quiz { max-width: 600px; margin: 0 auto; padding: 30px 20px; }
+  .quiz-question { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+  .quiz-q { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt { padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 12px; cursor: pointer; font-size: 15px; transition: all 0.2s; background: white; text-align: left; }
+  .quiz-opt:hover { border-color: #27ae60; background: #eafaf1; }
+  .quiz-opt.correct { border-color: #2ecc71; background: #d5f5e3; }
+  .quiz-opt.wrong { border-color: #e74c3c; background: #fadbd8; }
+  .quiz-opt.disabled { pointer-events: none; }
+  .quiz-score { text-align: center; font-size: 20px; font-weight: 600; padding: 20px; }
+  .quiz-next { display: block; margin: 15px auto; padding: 12px 30px; border: none; border-radius: 25px; background: #27ae60; color: white; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .quiz-next:hover { background: #1e8449; }
+  .quiz-restart { display: block; margin: 15px auto; padding: 12px 30px; border: none; border-radius: 25px; background: #e74c3c; color: white; font-size: 16px; font-weight: 600; cursor: pointer; }
+
+  .tfng-table { width: 100%; border-collapse: collapse; margin-top: 16px; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+  .tfng-table th { background: #2c3e50; color: white; padding: 12px 16px; text-align: left; font-size: 14px; }
+  .tfng-table td { padding: 12px 16px; border-bottom: 1px solid #eee; font-size: 15px; }
+  .tfng-table tr:last-child td { border-bottom: none; }
+  .tfng-table tr:hover td { background: #f8f9fa; }
+
+  .debate-box { background: white; border-radius: 16px; padding: 24px; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+  .debate-title { font-size: 20px; font-weight: 700; margin-bottom: 16px; text-align: center; }
+
+  @media (max-width: 600px) {
+    .pro-contra { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<h1><span>🌍</span> Fridays for Future — Study Materials</h1>
+<div class="tabs">
+  <button class="tab active" onclick="showSection('mindmap')">🧠 Mind Map</button>
+  <button class="tab" onclick="showSection('flashcards')">🃏 Flash Cards</button>
+  <button class="tab" onclick="showSection('quiz')">❓ Quiz</button>
+</div>
+
+<!-- MIND MAP -->
+<div class="section active" id="mindmap">
+  <div class="mindmap">
+
+    <div class="topic-card">
+      <div class="topic-title"><span class="emoji">🌍</span> What is Fridays for Future?</div>
+      <div class="info-grid">
+        <div class="info-box"><div class="label">Type of movement</div><div class="value">Global climate movement</div><div class="detail">Young people skip school on Fridays to protest climate change</div></div>
+        <div class="info-box"><div class="label">Started</div><div class="value">2018</div><div class="detail">Greta Thunberg, 15 years old, Sweden</div></div>
+        <div class="info-box"><div class="label">Main demand</div><div class="value">Governments must act!</div><div class="detail">Respect the Paris Agreement, listen to scientists</div></div>
+        <div class="info-box"><div class="label">Protest method</div><div class="value">School strikes</div><div class="detail">Students skip school on Fridays to protest</div></div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title"><span class="emoji">👧</span> Greta Thunberg</div>
+      <div class="info-grid">
+        <div class="info-box"><div class="label">Who</div><div class="value">Swedish girl, 15 in 2018</div></div>
+        <div class="info-box"><div class="label">Action</div><div class="value">3-week solo school strike</div><div class="detail">Outside the Swedish parliament, August 2018</div></div>
+        <div class="info-box"><div class="label">International events</div><div class="value">COP24 (UN Climate Summit)</div><div class="detail">Spoke at United Nations climate conference in Poland</div></div>
+        <div class="info-box"><div class="label">Impact</div><div class="value">Started global movement</div><div class="detail">Her protest went viral and inspired millions worldwide</div></div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title"><span class="emoji">📝</span> The Paris Agreement</div>
+      <div class="info-grid">
+        <div class="info-box"><div class="label">What</div><div class="value">International climate treaty</div></div>
+        <div class="info-box"><div class="label">Signed</div><div class="value">2015</div></div>
+        <div class="info-box"><div class="label">Countries</div><div class="value">195 + European Union</div></div>
+        <div class="info-box"><div class="label">Goal</div><div class="value">Keep warming below 2°C</div><div class="detail">Ideal: 1.5°C — this is the target scientists recommend</div></div>
+        <div class="info-box"><div class="label">USA out</div><div class="value">2020 (Trump)</div></div>
+        <div class="info-box"><div class="label">USA back in</div><div class="value">2021 (Biden)</div></div>
+      </div>
+      <div class="fun-fact">The USA left the Paris Agreement in 2020 under President Trump, then rejoined in 2021 under President Biden. This was a major political event in global climate policy!</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title"><span class="emoji">📖</span> Key Vocabulary</div>
+      <div class="info-grid">
+        <div class="info-box"><div class="label">Climate change</div><div class="value">Changes in Earth's temperature and weather due to human activity</div></div>
+        <div class="info-box"><div class="label">Strike</div><div class="value">To skip school/work to protest</div></div>
+        <div class="info-box"><div class="label">Placard</div><div class="value">A protest sign or banner</div></div>
+        <div class="info-box"><div class="label">Environmental activist</div><div class="value">A person who fights to protect the environment</div></div>
+        <div class="info-box"><div class="label">Demands</div><div class="value">What protesters ask from governments</div></div>
+        <div class="info-box"><div class="label">COP</div><div class="value">Conference of the Parties — UN climate summits</div></div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-title"><span class="emoji">⚖️</span> PRO vs CONTRA — Debate</div>
+      <div class="pro-contra">
+        <div class="pro-box">
+          <strong>PRO — Why it's a good idea:</strong><br><br>
+          • Governments listen more when millions of young people protest<br><br>
+          • Climate change is a real and urgent problem<br><br>
+          • Scientists say we must act NOW<br><br>
+          • Democracy: everyone has the right to protest
+        </div>
+        <div class="contra-box">
+          <strong>CONTRA — Why some disagree:</strong><br><br>
+          • Skipping school doesn't help the climate directly<br><br>
+          • Students miss important lessons<br><br>
+          • You can protest on weekends too<br><br>
+          • It's not fair that young people have to do the politicians' job
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FLASH CARDS -->
+<div class="section" id="flashcards">
+  <div class="flashcards">
+    <div class="card-category" id="cardCategory"></div>
+    <div class="card-counter" id="cardCounter"></div>
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="question" id="cardQuestion"></div>
+          <div class="hint">👆 Tap to flip</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="answer" id="cardAnswer"></div>
+          <div class="extra" id="cardExtra"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-nav">
+      <button class="card-btn prev" id="prevBtn" onclick="prevCard()">⬅️ Previous</button>
+      <button class="card-btn next" id="nextBtn" onclick="nextCard()">Next ➡️</button>
+    </div>
+    <button class="shuffle-btn" onclick="shuffleCards()">🔀 Shuffle Cards</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+  <div class="quiz">
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<script>
+// TABS
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// FLASH CARDS DATA
+const cards = [
+  { cat: "Fridays for Future", q: "What is Fridays for Future?", a: "A global climate movement", extra: "Young people skip school on Fridays to protest climate change. Started by Greta Thunberg in 2018. 🌍" },
+  { cat: "Fridays for Future", q: "Who started the movement and when?", a: "Greta Thunberg in 2018", extra: "She was 15 years old. She did a solo school strike outside the Swedish parliament for 3 weeks. 🇸🇪" },
+  { cat: "Fridays for Future", q: "What is a 'school strike'?", a: "Skipping school to protest", extra: "Students don't go to school on Fridays. Instead, they protest in public places to demand climate action. ✊" },
+  { cat: "Fridays for Future", q: "What is the Paris Agreement?", a: "An international climate treaty", extra: "Signed in 2015 by 195 countries + the EU. The goal: keep global warming below 2°C. 📝" },
+  { cat: "Fridays for Future", q: "What is the ideal temperature target in the Paris Agreement?", a: "1.5°C", extra: "The ideal target is 1.5°C. The minimum accepted is 2°C. Scientists say 1.5°C is much safer for the planet. 🌡️" },
+  { cat: "Fridays for Future", q: "How many countries signed the Paris Agreement?", a: "195 countries + EU", extra: "Almost all countries in the world signed it in 2015. It's one of the biggest international agreements ever! 🌍" },
+  { cat: "Fridays for Future", q: "Which country left the Paris Agreement in 2020?", a: "The United States (USA)", extra: "President Trump withdrew the USA in 2020. Then President Biden rejoined in 2021. 🇺🇸" },
+  { cat: "Fridays for Future", q: "Who is Greta Thunberg?", a: "A Swedish climate activist", extra: "She was 15 in 2018 when she started the movement. She has spoken at the UN COP24 climate summit. 👧🌍" },
+  { cat: "Fridays for Future", q: "What does 'climate change' mean?", a: "Changes in Earth's temperature and weather", extra: "Caused mainly by human activity — burning fossil fuels, deforestation, etc. The planet is getting warmer. 🌡️" },
+  { cat: "Fridays for Future", q: "What is an 'environmental activist'?", a: "A person who fights to protect the environment", extra: "Someone who takes action to solve environmental problems like pollution, climate change, and deforestation. 🌱" },
+  { cat: "Fridays for Future", q: "What does 'placard' mean?", a: "A protest sign or banner", extra: "A sign that people hold during protests. It usually has a short message or slogan written on it. 🏴" },
+  { cat: "Fridays for Future", q: "What are the movement's main demands?", a: "Governments must act on climate change now", extra: "They want governments to respect the Paris Agreement, listen to scientists, and take real action — not just talk. 📢" },
+  { cat: "Fridays for Future", q: "What is COP24?", a: "The 2018 UN Climate Summit in Poland", extra: "COP = Conference of the Parties. Greta Thunberg spoke at COP24 in Katowice, Poland. It's where world leaders discuss climate policy. 🌍" },
+  { cat: "Fridays for Future", q: "Why do protesters choose Friday?", a: "Because it's a school day — it shows the impact", extra: "By skipping school, students demonstrate that climate is more important than a day of lessons — it creates media attention. 📰" },
+  { cat: "Fridays for Future", q: "What does 'demands' mean?", a: "What the protesters ask from governments", extra: "The list of things the movement wants governments to do. For example: follow the Paris Agreement, stop using fossil fuels. 📋" },
+];
+
+let currentCard = 0;
+
+function updateCard() {
+  const card = cards[currentCard];
+  document.getElementById('cardCategory').textContent = card.cat;
+  document.getElementById('cardCounter').textContent = `${currentCard + 1} / ${cards.length}`;
+  document.getElementById('cardQuestion').textContent = card.q;
+  document.getElementById('cardAnswer').textContent = card.a;
+  document.getElementById('cardExtra').textContent = card.extra;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('prevBtn').disabled = currentCard === 0;
+  document.getElementById('nextBtn').disabled = currentCard === cards.length - 1;
+}
+
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextCard() { if (currentCard < cards.length - 1) { currentCard++; updateCard(); } }
+function prevCard() { if (currentCard > 0) { currentCard--; updateCard(); } }
+function shuffleCards() {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  currentCard = 0;
+  updateCard();
+}
+
+updateCard();
+
+// QUIZ — True / False / Not Given (INVALSI style)
+const tfngQuestions = [
+  { q: "Fridays for Future is a global climate movement.", answer: "T" },
+  { q: "The movement asks governments to take action on climate change.", answer: "T" },
+  { q: "The Paris Agreement is a national treaty.", answer: "F — It's international (195 countries + EU)" },
+  { q: "Greta Thunberg started the movement in 2015.", answer: "F — She started it in 2018" },
+  { q: "Greta's parents agreed with her ideas.", answer: "NG — Not Given in the text" },
+  { q: "Limiting warming to 2°C is the ideal target.", answer: "F — The ideal is 1.5°C, 2°C is the minimum" },
+  { q: "The USA left the Paris Agreement in 2020.", answer: "T — Under President Trump" },
+  { q: "COP24 is a climate conference where Greta spoke.", answer: "T — In Katowice, Poland, 2018" },
+];
+
+// Multiple choice questions
+const mcQuestions = [
+  { q: "When did Fridays for Future start?", opts: ["2015", "2016", "2018", "2020"], correct: 2 },
+  { q: "How old was Greta Thunberg when she started the movement?", opts: ["13", "15", "17", "20"], correct: 1 },
+  { q: "What was Greta's protest method?", opts: ["Peaceful march", "Social media campaign", "School strike", "Hunger strike"], correct: 2 },
+  { q: "How many countries signed the Paris Agreement?", opts: ["50", "95", "195", "250"], correct: 2 },
+  { q: "What is the ideal temperature target in the Paris Agreement?", opts: ["1°C", "1.5°C", "2°C", "3°C"], correct: 1 },
+  { q: "Which country LEFT the Paris Agreement in 2020?", opts: ["China", "Russia", "USA", "India"], correct: 2 },
+  { q: "What does 'activist' mean?", opts: ["A scientist", "A person who takes action for a cause", "A politician", "A teacher"], correct: 1 },
+  { q: "In which country did Greta Thunberg start her protest?", opts: ["Norway", "Denmark", "Sweden", "Finland"], correct: 2 },
+  { q: "What is a 'placard'?", opts: ["A t-shirt", "A protest sign", "A badge", "A hat"], correct: 1 },
+  { q: "When did the USA rejoin the Paris Agreement?", opts: ["2019", "2020", "2021", "2022"], correct: 2 },
+];
+
+let quizPhase = 'tfng'; // start with True/False/Not Given
+let tfngIndex = 0;
+let mcIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function renderQuiz() {
+  const container = document.getElementById('quizContent');
+
+  if (quizPhase === 'tfng') {
+    if (tfngIndex >= tfngQuestions.length) {
+      quizPhase = 'mc';
+      quizIndex = 0;
+      container.innerHTML += `<p style="text-align:center;margin:20px 0;font-size:16px;color:#666">✅ Part 1 complete! Moving to Multiple Choice... <button class="quiz-next" onclick="renderQuiz()">Start Part 2 ➡️</button></p>`;
+      return;
+    }
+    const qq = tfngQuestions[tfngIndex];
+    quizAnswered = false;
+    container.innerHTML = `
+      <p style="text-align:center;font-size:14px;color:#888;margin-bottom:8px">PART 1: True / False / Not Given — Question ${tfngIndex + 1} of ${tfngQuestions.length}</p>
+      <p style="text-align:center;font-size:12px;color:#aaa;margin-bottom:20px">T = True &nbsp;|&nbsp; F = False &nbsp;|&nbsp; NG = Not Given in the text</p>
+      <div class="quiz-question">
+        <div class="quiz-q">${qq.q}</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="answerTFNG('T', this)">T — True</button>
+          <button class="quiz-opt" onclick="answerTFNG('F', this)">F — False</button>
+          <button class="quiz-opt" onclick="answerTFNG('NG', this)">NG — Not Given</button>
+        </div>
+      </div>
+      <div id="tfngFeedback" style="text-align:center;margin-top:10px;font-size:15px;font-weight:600"></div>
+    `;
+  } else if (quizPhase === 'mc') {
+    if (mcIndex >= mcQuestions.length) {
+      const pct = Math.round((quizScore / mcQuestions.length) * 100);
+      const emoji = pct >= 90 ? "🏆" : pct >= 70 ? "👏" : pct >= 50 ? "👍" : "📚";
+      const msg = pct >= 90 ? "Perfect! You're a Fridays for Future expert!" : pct >= 70 ? "Great job! Well done!" : pct >= 50 ? "Good effort! Keep studying!" : "Keep reviewing the flashcards!";
+      container.innerHTML = `
+        <div class="quiz-score">${emoji} Score: ${quizScore} / ${mcQuestions.length} (${pct}%)</div>
+        <p style="text-align:center;color:#666;font-size:16px">${msg}</p>
+        <button class="quiz-restart" onclick="restartQuiz()">🔄 Restart Quiz</button>
+      `;
+      return;
+    }
+    const qq = mcQuestions[mcIndex];
+    quizAnswered = false;
+    container.innerHTML = `
+      <p style="text-align:center;font-size:14px;color:#888;margin-bottom:8px">PART 2: Multiple Choice — Question ${mcIndex + 1} of ${mcQuestions.length} — Score: ${quizScore}</p>
+      <div class="quiz-question">
+        <div class="quiz-q">${qq.q}</div>
+        <div class="quiz-opts">
+          ${qq.opts.map((o, i) => `<button class="quiz-opt" onclick="answerMC(${i}, this)">${o}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+}
+
+function answerTFNG(choice, btn) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const correct = tfngQuestions[tfngIndex].answer;
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.classList.add('disabled'));
+  if (choice === correct) {
+    quizScore++;
+    btn.classList.add('correct');
+  } else {
+    btn.classList.add('wrong');
+    // highlight correct
+    btns.forEach(b => { if (b.textContent.startsWith(correct + ' —')) b.classList.add('correct'); });
+  }
+  document.getElementById('tfngFeedback').innerHTML = choice === correct
+    ? `✅ Correct!`
+    : `❌ The correct answer is: <strong>${correct}</strong>`;
+  tfngIndex++;
+  setTimeout(renderQuiz, 1800);
+}
+
+function answerMC(idx, btn) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const qq = mcQuestions[mcIndex];
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.classList.add('disabled'));
+  if (idx === qq.correct) {
+    quizScore++;
+    btn.classList.add('correct');
+  } else {
+    btn.classList.add('wrong');
+  }
+  mcIndex++;
+  setTimeout(renderQuiz, 1200);
+}
+
+function restartQuiz() {
+  quizPhase = 'tfng';
+  tfngIndex = 0;
+  mcIndex = 0;
+  quizScore = 0;
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>

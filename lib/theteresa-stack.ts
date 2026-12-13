@@ -38,6 +38,32 @@ export class TheTeresaStack extends cdk.Stack {
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
       removalPolicy: cdk.RemovalPolicy.DESTROY,
       autoDeleteObjects: true,
+      versioned: true,
+      lifecycleRules: [{ noncurrentVersionExpiration: cdk.Duration.days(90) }],
+    });
+
+    // --- Viewer-request function: directory index + legacy /study/ redirects ---
+    // Replaces the manually created TheTeresaRewriteIndex function.
+    const rewriteFn = new cloudfront.Function(this, 'RewriteIndexFn', {
+      runtime: cloudfront.FunctionRuntime.JS_2_0,
+      comment: 'Directory index rewrite + /study/ -> / redirect',
+      code: cloudfront.FunctionCode.fromInline(`
+function handler(event) {
+  var request = event.request;
+  var uri = request.uri;
+  if (uri === '/study' || uri.indexOf('/study/') === 0) {
+    var target = uri.replace(/^\\/study\\/?/, '/');
+    if (target === '/index.html') { target = '/'; }
+    return { statusCode: 301, statusDescription: 'Moved Permanently',
+             headers: { location: { value: target } } };
+  }
+  if (uri.charAt(uri.length - 1) === '/') {
+    request.uri = uri + 'index.html';
+  } else if (uri.indexOf('.') === -1) {
+    request.uri = uri + '/index.html';
+  }
+  return request;
+}`),
     });
 
     // --- CloudFront Distribution with OAC ---
@@ -46,6 +72,9 @@ export class TheTeresaStack extends cdk.Stack {
         origin: origins.S3BucketOrigin.withOriginAccessControl(bucket),
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
         cachePolicy: cloudfront.CachePolicy.CACHING_OPTIMIZED,
+        functionAssociations: [
+          { function: rewriteFn, eventType: cloudfront.FunctionEventType.VIEWER_REQUEST },
+        ],
       },
       domainNames: [DOMAIN, WWW_DOMAIN],
       certificate,
@@ -110,10 +139,12 @@ export class TheTeresaStack extends cdk.Stack {
       selfMutation: true,
     });
 
-    // Deploy step: sync to S3 + invalidate CloudFront
+    // Deploy step: sync to S3 + invalidate CloudFront.
+    // storia/ and history/ (textbook photos) are NOT in the public repo; they live only in the
+    // bucket (backup: ~/.openclaw/workspace/backups/), so they must be excluded from --delete.
     const deployStep = new pipelines.CodeBuildStep('DeploySite', {
       commands: [
-        `aws s3 sync web/ s3://${BUCKET_NAME}/ --delete`,
+        `aws s3 sync web/ s3://${BUCKET_NAME}/ --delete --exclude "storia/*" --exclude "history/*"`,
         `aws cloudfront create-invalidation --distribution-id ${distribution.distributionId} --paths "/*"`,
       ],
       rolePolicyStatements: [

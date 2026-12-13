@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏛️ Storia — La società comunale</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f4f8; color: #333; }
+  .tabs { display: flex; justify-content: center; gap: 10px; padding: 20px; background: #9a3412; flex-wrap: wrap; }
+  .tab { padding: 12px 24px; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600; color: white; background: rgba(255,255,255,0.15); transition: all 0.3s; }
+  .tab:hover { background: rgba(255,255,255,0.25); }
+  .tab.active { background: #c2410c; }
+  h1 { text-align: center; padding: 20px; background: #9a3412; color: white; margin: 0; font-size: 24px; }
+  h1 span { font-size: 36px; }
+  .section { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+  .topic-card { background: white; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-left: 6px solid; }
+  .topic-card.crescita { border-color: #ea580c; }
+  .topic-card.torri { border-color: #7c2d12; }
+  .topic-card.igiene { border-color: #0f766e; }
+  .topic-card.botteghe { border-color: #2563eb; }
+  .topic-card.piazza { border-color: #7c3aed; }
+  .topic-title { font-size: 22px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .topic-title .emoji { font-size: 30px; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .info-box { background: #f8fafc; border-radius: 10px; padding: 14px; }
+  .info-box .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #888; font-weight: 600; }
+  .info-box .value { font-size: 15px; font-weight: 600; margin-top: 4px; }
+  .info-box .detail { font-size: 13px; color: #666; margin-top: 2px; }
+  .fun-fact { background: #fff7ed; border-radius: 10px; padding: 14px; margin-top: 12px; font-size: 14px; }
+  .fun-fact::before { content: "💡 "; }
+  .central-theme { background: linear-gradient(135deg, #9a3412, #c2410c); color: white; border-radius: 20px; padding: 28px; text-align: center; margin-bottom: 28px; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .central-theme h2 { font-size: 26px; margin-bottom: 8px; }
+  .central-theme p { font-size: 16px; opacity: 0.92; }
+  .image-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  .image-box { background: white; border-radius: 16px; padding: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+  .image-box img { width: 100%; border-radius: 12px; border: 1px solid #e5e7eb; }
+  .image-box .caption { font-size: 13px; color: #666; margin-top: 8px; }
+  .flashcards { display: flex; flex-direction: column; align-items: center; padding: 30px 20px; }
+  .card-counter { font-size: 14px; color: #888; margin-bottom: 10px; }
+  .card-category { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #888; margin-bottom: 10px; font-weight: 600; }
+  .flashcard { width: 100%; max-width: 500px; height: 280px; perspective: 1000px; cursor: pointer; margin-bottom: 20px; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+  .flashcard-front { background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%); color: white; }
+  .flashcard-front .question { font-size: 20px; font-weight: 600; line-height: 1.4; }
+  .flashcard-front .hint { font-size: 13px; opacity: 0.7; margin-top: 15px; }
+  .flashcard-back { background: white; transform: rotateY(180deg); }
+  .flashcard-back .answer { font-size: 20px; font-weight: 700; color: #2c3e50; }
+  .flashcard-back .extra { font-size: 14px; color: #666; margin-top: 10px; line-height: 1.5; }
+  .card-nav { display: flex; gap: 12px; align-items: center; }
+  .card-btn { padding: 12px 28px; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.2s; }
+  .card-btn.prev { background: #ecf0f1; color: #2c3e50; }
+  .card-btn.next { background: #c2410c; color: white; }
+  .card-btn:hover { transform: scale(1.05); }
+  .card-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .shuffle-btn { margin-top: 15px; padding: 10px 20px; border: 2px solid #ddd; border-radius: 20px; background: white; cursor: pointer; font-size: 14px; }
+  .shuffle-btn:hover { border-color: #c2410c; }
+  .quiz { max-width: 600px; margin: 0 auto; padding: 30px 20px; }
+  .quiz-question { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+  .quiz-q { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt { padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 12px; cursor: pointer; font-size: 15px; transition: all 0.2s; background: white; text-align: left; }
+  .quiz-opt:hover { border-color: #c2410c; background: #fff7ed; }
+  .quiz-opt.correct { border-color: #27ae60; background: #d4edda; }
+  .quiz-opt.wrong { border-color: #e74c3c; background: #f8d7da; }
+  .quiz-opt.disabled { pointer-events: none; }
+  .quiz-score { text-align: center; font-size: 20px; font-weight: 600; padding: 20px; }
+  .quiz-restart { display: block; margin: 15px auto; padding: 12px 30px; border: none; border-radius: 25px; background: #c2410c; color: white; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .back-link { display: block; text-align: center; padding: 20px; color: #9a3412; text-decoration: none; font-weight: 600; }
+  .back-link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<h1><span>🏛️</span> La società comunale</h1>
+<div class="tabs">
+  <button class="tab active" onclick="showSection('mappa')">🗺️ Mappa</button>
+  <button class="tab" onclick="showSection('flashcards')">🃏 Flashcards</button>
+  <button class="tab" onclick="showSection('quiz')">✅ Quiz</button>
+</div>
+
+<!-- MAPPA -->
+<div id="mappa" class="section active">
+  <div class="central-theme">
+    <h2>🏛️ Comuni, borghesia e arti</h2>
+    <p>La società comunale · Case-torri · Botteghe e quartieri · Piazza e Loggia · Igiene urbana</p>
+  </div>
+
+  <div class="topic-card crescita">
+    <div class="topic-title"><span class="emoji">🏰</span> Dentro alle mura del comune</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="label">Periodo</div><div class="value">XIII secolo</div><div class="detail">Secolo d'oro dei comuni italiani: espansione urbana, nuove mura, aumento della popolazione.</div></div>
+      <div class="info-box"><div class="label">Crescita</div><div class="value">Grande espansione</div><div class="detail">I comuni si allargano: nuove cinta murarie, nuovi edifici, strade più affollate.</div></div>
+      <div class="info-box"><div class="label">Mercanti</div><div class="value">Viaggiatori del Medioevo</div><div class="detail">Mercanti di tessuti visitano fiere e mercati per scambiare merci e notizie.</div></div>
+      <div class="info-box"><div class="label">Baratto</div><div class="value">Merci e informazioni</div><div class="detail">Le fiere sono il principale momento di incontro, scambio e circolazione di notizie.</div></div>
+    </div>
+    <div class="fun-fact">Nei comuni medievali la gente viene da tutta Europa per vendere e comprare: le fiere erano come i centri commerciali di oggi!</div>
+  </div>
+
+  <div class="topic-card torri">
+    <div class="topic-title"><span class="emoji">🗼</span> Le case-torri</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="label">Struttura</div><div class="value">Piano terra in legno, torre in pietra</div><div class="detail">Case con uno o due piani in paglia e legno, con torri di pietra costruite sopra.</div></div>
+      <div class="info-box"><div class="label">Funzione</div><div class="value">Difesa e prestigio</div><div class="detail">Le famiglie potenti costruivano torri per proteggerersi dagli attacchi rivali.</div></div>
+      <div class="info-box"><div class="label">Simbolo</div><div class="value">Potere familiare</div><div class="detail">Più alta la torre, più potente la famiglia: un vero skyline medievale!</div></div>
+      <div class="info-box"><div class="label">Concentrazione</div><div class="value">Decine di torri</div><div class="detail">Interi quartieri pieni di torri: un labirinto di pietra e segnali di potere.</div></div>
+    </div>
+    <div class="fun-fact">A volte le torri arrivavano a 20-30 metri: il nostro attuale grattacielo di 10 piani! E le famiglie le usavano anche come prigione.</div>
+  </div>
+
+  <div class="topic-card igiene">
+    <div class="topic-title"><span class="emoji">🐷</span> La pulizia delle strade</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="label">Rifiuti</div><div class="value">Per strada, senza fognature</div><div class="detail">Non esistevano sistemi fognari: gli scarichi domestici finivano nelle canaline ai lati delle strade.</div></div>
+      <div class="info-box"><div class="label">Maiali</div><div class="value">Spazzini medievali</div><div class="detail">In molti comuni i maiali gironzolavano per le strade e mangiavano i rifiuti.</div></div>
+      <div class="info-box"><div class="label">Allagamenti</div><div class="value">Lavaggio controllato</div><div class="detail">A volte le autorità aprivano le chiuse di un fiume per allagare e "lavare" la città.</div></div>
+      <div class="info-box"><div class="label">Igiene</div><div class="value">Problema crescente</div><div class="detail">L'aumento della popolazione rendeva il problema sempre più grave.</div></div>
+    </div>
+    <div class="fun-fact">I maiali facevano da spazzini nelle strade medievali: un sistema che oggi ci sembrerebbe incredibile, ma funzionava!</div>
+  </div>
+
+  <div class="topic-card botteghe">
+    <div class="topic-title"><span class="emoji">🧵</span> Le botteghe cittadine</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="label">Organizzazione</div><div class="value">Per mestiere</div><div class="detail">Ogni vicolo o quartiere si specializzava in un solo mestiere: sartorie, cestai, lanaioli.</div></div>
+      <div class="info-box"><div class="label">Arti</div><div class="value">Associazioni di mestiere</div><div class="detail">Le "arti" (o corporazioni) raggruppavano artigiani e mercanti dello stesso settore.</div></div>
+      <div class="info-box"><div class="label">Regolazione</div><div class="value">Qualità e prezzi</div><div class="detail">Le corporazioni decidevano regole per la qualità dei prodotti e i prezzi di vendita.</div></div>
+      <div class="info-box"><div class="label"> Quartieri</div><div class="value">Specializzazione urbana</div><div class="detail">Interi quartieri dedicati a un solo mestiere: zone dedicate a tessitori, falegnami, pellai.</div></div>
+    </div>
+    <div class="fun-fact">I lanaioli lavoravano la lana, i sarti cucivano vestiti, i cestai facevano cesti: ogni zona della città aveva la sua specialità!</div>
+  </div>
+
+  <div class="topic-card piazza">
+    <div class="topic-title"><span class="emoji">⛪</span> La piazza principale</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="label">Fiere</div><div class="value">Momenti di incontro</div><div class="detail">Durante le fiere la piazza si riempiva di gente venuta per affari e per socializzare.</div></div>
+      <div class="info-box"><div class="label">Notizie</div><div class="value">Circolazione di informazioni</div><div class="detail">La piazza era il posto dove si sapevano le novità dalle altre città.</div></div>
+      <div class="info-box"><div class="label">Palazzo dei Priori</div><div class="value">Sede del governo</div><div class="detail">Palazzo lussuoso dove si riunivano le associazioni di mestieri (arti/corporazioni).</div></div>
+      <div class="info-box"><div class="label">Loggia della Ragione</div><div class="value">Contrattazioni dei mercanti</div><div class="detail">Grande portico ai piedi del governo dove avvenivano gli accordi commerciali.</div></div>
+    </div>
+    <div class="fun-fact">La Loggia del Palazzo della Ragione era il "quartier generale" dei mercanti: qui si contrattavano prezzi, quantità e date di consegna!</div>
+  </div>
+
+  <div class="image-row">
+    <div class="image-box">
+      <img src="storia/02 la-societa-comunale/IMG_2211.jpg" alt="La società comunale - immagine 1"/>
+      <div class="caption">IMG_2211 — Il comune medievale</div>
+    </div>
+    <div class="image-box">
+      <img src="storia/02 la-societa-comunale/IMG_2212.jpg" alt="La società comunale - immagine 2"/>
+      <div class="caption">IMG_2212 — Vita nel comune</div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="flashcards" class="section">
+  <div class="flashcards">
+    <div class="card-category" id="fc-cat"></div>
+    <div class="card-counter" id="fc-counter"></div>
+    <div class="flashcard" id="fc" onclick="flipCard()">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="question" id="fc-q"></div><div class="hint">👆 Tocca per girare</div></div>
+        <div class="flashcard-back"><div class="answer" id="fc-a"></div><div class="extra" id="fc-extra"></div></div>
+      </div>
+    </div>
+    <div class="card-nav">
+      <button class="card-btn prev" id="fc-prev" onclick="prevCard()">⬅️ Indietro</button>
+      <button class="card-btn next" id="fc-next" onclick="nextCard()">Avanti ➡️</button>
+    </div>
+    <button class="shuffle-btn" onclick="shuffleCards()">🔀 Mescola</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="quiz" id="quiz-container"></div>
+</div>
+
+<a href="index.html" class="back-link">← Torna all'indice</a>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// FLASHCARDS
+const cards = [
+  { cat: "Il comune", q: "In quale secolo è ambientato il testo sui comuni?", a: "XIII secolo", extra: "Il XIII secolo fu il periodo d'oro dei comuni italiani: grande espansione, aumento della popolazione e nuove mura." },
+  { cat: "Il comune", q: "Qual era il ruolo principale delle fiere e dei mercati?", a: "Momenti di incontro, scambio di merci e informazioni tra mercanti", extra: "Le fiere erano il principale momento di scambio commerciale e circolazione di notizie nel Medioevo." },
+  { cat: "Case-torri", q: "Che cos'era una casa-torre?", a: "Una casa con uno-due piani in legno e paglia, sormontata da una torre di pietra", extra: "Le famiglie potenti le costruivano per difendersi e per mostrare il proprio prestigio." },
+  { cat: "Case-torri", q: "Perché le famiglie costruivano torri di pietra?", a: "Per difesa dagli attacchi delle famiglie rivali e per dimostrare il proprio prestigio", extra: "Più alta la torre, più potente la famiglia: un vero skyline medievale!" },
+  { cat: "Case-torri", q: "Quante torri poteva avere un quartiere di città?", a: "Decine di torri", extra: "Interi quartieri pieni di torri: un labirinto di pietra che segnava il potere di ogni famiglia." },
+  { cat: "Igiene", q: "Come venivano gestiti i rifiuti nelle città medievali?", a: "Non esistevano fognature: rifiuti in strada, scarichi nelle canaline", extra: "Gli scarichi domestici finivano direttamente nelle canaline ai lati delle strade." },
+  { cat: "Igiene", q: "A cosa servivano i maiali nelle strade medievali?", a: "Funzionavano da 'spazzini' mangiando i rifiuti per terra", extra: "In molti comuni i maiali gironzolavano liberamente e mangiavano i rifiuti. Un sistema strano ma efficace!" },
+  { cat: "Igiene", q: "Come facevano le autorità a 'lavare' la città?", a: "Aprivano le chiuse di un fiume per allagare le strade", extra: "Un metodo drastico ma necessario per eliminare i rifiuti accumulati nelle vie." },
+  { cat: "Botteghe", q: "Come erano organizzate le botteghe in città?", a: "Per mestiere: ogni vicolo o quartiere si specializzava in una lavorazione", extra: "Sartorie, cestai, lanaioli: ogni zona della città aveva la sua specialità." },
+  { cat: "Botteghe", q: "Cosa sono le 'arti' o 'corporazioni'?", a: "Associazioni di artigiani e mercanti dello stesso mestiere", extra: "Le corporazioni regolavano la produzione, la qualità e i prezzi all'interno della città." },
+  { cat: "Botteghe", q: "Cosa decidevano le corporazioni?", a: "Regole per la qualità dei prodotti e i prezzi di vendita", extra: "Era un modo per proteggere i consumatori e garantire standard qualitativi." },
+  { cat: "Piazza", q: "Qual era la funzione della piazza principale?", a: "Centro di mercato, socialità e diffusione di notizie", extra: "Qui la gente si incontrava per affari, per ascoltare novità e per socializzare." },
+  { cat: "Piazza", q: "Che cos'era la Loggia del Palazzo della Ragione?", a: "Un portico dove i mercanti contrattavano prezzi e quantità", extra: "Era il luogo di lavoro dei mercanti, ai piedi della sede del governo comunale." },
+  { cat: "Piazza", q: "Dove si riunivano le associazioni di mestieri?", a: "Nel Palazzo dei Priori", extra: "Il Palazzo dei Priori era la sede del governo e ospitava gli uffici delle corporazioni." },
+  { cat: "Piazza", q: "Perché durante le fiere la piazza era così affollata?", a: "Era l'occasione per fare affari, avere notizie e ascoltare i racconti dei viaggiatori", extra: "Non era solo commercio: era il momento di socializzazione più importante della città." },
+];
+
+let currentCard = 0;
+function renderCard() {
+  const c = cards[currentCard];
+  document.getElementById('fc-cat').textContent = c.cat;
+  document.getElementById('fc-counter').textContent = (currentCard + 1) + ' / ' + cards.length;
+  document.getElementById('fc-q').textContent = c.q;
+  document.getElementById('fc-a').textContent = c.a;
+  document.getElementById('fc-extra').textContent = c.extra;
+  document.getElementById('fc').classList.remove('flipped');
+  document.getElementById('fc-prev').disabled = currentCard === 0;
+  document.getElementById('fc-next').disabled = currentCard === cards.length - 1;
+}
+function flipCard() { document.getElementById('fc').classList.toggle('flipped'); }
+function nextCard() { if (currentCard < cards.length - 1) { currentCard++; renderCard(); } }
+function prevCard() { if (currentCard > 0) { currentCard--; renderCard(); } }
+function shuffleCards() {
+  for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+  currentCard = 0; renderCard();
+}
+renderCard();
+
+// QUIZ
+const quizQuestions = [
+  { q: "In quale secolo è ambientata la storia del mercante nel comune?", opts: ["X secolo", "XII secolo", "XIII secolo", "XIV secolo"], correct: 2 },
+  { q: "Cosa facevano i maiali nelle strade dei comuni medievali?", opts: ["Trasportavano merci", "Fornivano latte e formaggio", "Mangiavano i rifiuti per terra", "Erano usati per il trasporto urbano"], correct: 2 },
+  { q: "Perché le famiglie potenti costruivano torri di pietra?", opts: ["Per ospitare i turisti", "Per difendersi e mostrare il proprio prestigio", "Per immagazzinare il grano", "Per osservare le stelle"], correct: 1 },
+  { q: "Cosa sono le 'arti' o 'corporazioni'?", opts: ["Scuole di绣", "Associazioni di artigiani e mercanti dello stesso mestiere", "Partiti politici medievali", "Chiese e monasteri"], correct: 1 },
+  { q: "Dove avvenivano le contrattazioni tra i mercanti?", opts: ["Nella cattedrale", "Nella Loggia del Palazzo della Ragione", "Nel mercato all'aperto", "Nella casa del podestà"], correct: 1 },
+  { q: "Come si chiamava il palazzo dove si riunivano le associazioni di mestieri?", opts: ["Palazzo Reale", "Palazzo dei Priori", "Palazzo del Podestà", "Palazzo Vescovile"], correct: 1 },
+  { q: "Cosa facevano le autorità per 'lavare' la città?", opts: ["Usavano prodotti chimici", "Organizzavano squadre di spazzini", "Aprivano le chiuse di un fiume per allagare le strade", "Bruciavano i rifiuti in enormi fornaci"], correct: 2 },
+  { q: "Come erano organizzate le botteghe in un comune medievale?", opts: ["A caso, senza regole", "Per mestiere: ogni quartiere si specializzava in una lavorazione", "Solo nei centri delle città", "Solo lungo le mura esterne"], correct: 1 },
+  { q: "Qual era la funzione principale delle fiere?", opts: ["Feste religiose", "Incontri sportivi", "Momenti di scambio commerciale e informazioni", "Elezioni dei rappresentanti"], correct: 2 },
+  { q: "Di cosa erano fatte le case normali (non le torri)?", opts: ["Solo pietra", "Paglia e legno", "Marmo e bronzo", "Mattoni cotti in forni"], correct: 1 },
+];
+
+let quizIndex = 0, quizScore = 0, quizAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  if (quizIndex >= quizQuestions.length) {
+    const emoji = quizScore >= 9 ? '🏆' : quizScore >= 7 ? '👏' : quizScore >= 5 ? '👍' : '🌱';
+    container.innerHTML = '<div class="quiz-score">' + emoji + ' Hai risposto bene a ' + quizScore + ' su ' + quizQuestions.length + '!</div>'
+      + '<p style="text-align:center;color:#666;margin-top:8px">'
+      + (quizScore >= 9 ? "Fantastico! Sei pronta per l'interrogazione! 🌟" : quizScore >= 7 ? "Bravissima! Ottima preparazione!" : quizScore >= 5 ? "Bene! Ripassiamo qualche flash card?" : "Dai, ripassiamo le flash cards e riproviamo! 💪")
+      + '</p><button class="quiz-restart" onclick="restartQuiz()">🔄 Ricomincia</button>';
+    return;
+  }
+  const qq = quizQuestions[quizIndex]; quizAnswered = false;
+  let html = '<div class="card-counter" style="text-align:center;margin-bottom:10px">Domanda ' + (quizIndex + 1) + ' / ' + quizQuestions.length + ' — Punteggio: ' + quizScore + '</div>';
+  html += '<div class="quiz-question"><div class="quiz-q">' + qq.q + '</div><div class="quiz-options">';
+  for (let i = 0; i < qq.opts.length; i++) html += '<button class="quiz-opt" onclick="answerQuiz(' + i + ')">' + qq.opts[i] + '</button>';
+  html += '</div></div>';
+  container.innerHTML = html;
+}
+function answerQuiz(idx) {
+  if (quizAnswered) return; quizAnswered = true;
+  const qq = quizQuestions[quizIndex];
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns.forEach(function(b, i) { b.classList.add('disabled'); if (i === qq.correct) b.classList.add('correct'); });
+  if (idx !== qq.correct) btns[idx].classList.add('wrong');
+  if (idx === qq.correct) quizScore++;
+  setTimeout(function() { quizIndex++; renderQuiz(); }, 1200);
+}
+function restartQuiz() { quizIndex = 0; quizScore = 0; quizQuestions.sort(function() { return Math.random() - 0.5; }); renderQuiz(); }
+renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Ritmo di Studio — 1ª Media</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #1a1a2e;
+    color: #e8e9ed;
+    min-height: 100vh;
+    padding: 24px;
+    line-height: 1.6;
+  }
+  .container { max-width: 680px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #2a2d3a;
+  }
+  h1 { font-size: 2em; margin-bottom: 8px; color: #fff; }
+  .subtitle { color: #8b8fa3; font-size: 1.05em; }
+  .badge {
+    display: inline-block;
+    background: #60a5fa;
+    color: #1a1a2e;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-top: 8px;
+  }
+
+  .card {
+    background: #1a1d27;
+    border: 1px solid #2a2d3a;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8b8fa3;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title span { font-size: 1.2em; }
+
+  h2 {
+    font-size: 1.15em;
+    color: #fff;
+    margin: 20px 0 10px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #2a2d3a;
+  }
+  h2:first-child { margin-top: 0; }
+
+  p { margin-bottom: 12px; color: #c8c9d0; font-size: 0.95em; }
+  ul { margin: 8px 0 12px 20px; }
+  li { margin-bottom: 6px; color: #c8c9d0; font-size: 0.93em; }
+  li strong { color: #fff; }
+
+  .routine-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .routine-table th {
+    text-align: left;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8b8fa3;
+    padding: 6px 8px;
+    border-bottom: 1px solid #2a2d3a;
+  }
+  .routine-table td {
+    padding: 8px 8px;
+    font-size: 0.88em;
+    color: #c8c9d0;
+    border-bottom: 1px solid #1a1d27;
+    vertical-align: top;
+  }
+  .routine-table tr:last-child td { border-bottom: none; }
+  .routine-table td:first-child { color: #60a5fa; font-weight: 600; white-space: nowrap; }
+  .routine-table .now { color: #34d399; font-weight: 600; }
+
+  .tip-box {
+    background: #1a2a3a;
+    border-left: 3px solid #60a5fa;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.9em;
+    color: #c8c9d0;
+  }
+  .tip-box strong { color: #60a5fa; }
+
+  .warning-box {
+    background: #2a1a1a;
+    border-left: 3px solid #f87171;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.9em;
+    color: #c8c9d0;
+  }
+  .warning-box strong { color: #f87171; }
+
+  .checklist { list-style: none; margin-left: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 0.9em;
+  }
+  .checklist li::before {
+    content: '⬜';
+    font-size: 0.85em;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .checklist.done li::before { content: '✅'; }
+  .checklist.done li { color: #34d399; }
+
+  .priorities { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .priority { background: #1a1d27; border: 1px solid #2a2d3a; border-radius: 10px; padding: 12px; }
+  .priority-num { font-size: 1.4em; font-weight: 700; color: #60a5fa; }
+  .priority-text { font-size: 0.82em; color: #8b8fa3; margin-top: 2px; }
+
+  .activity-row {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #1a1d27;
+    font-size: 0.88em;
+  }
+  .activity-row:last-child { border-bottom: none; }
+  .activity-day { color: #60a5fa; font-weight: 600; min-width: 50px; }
+  .activity-name { color: #e8e9ed; flex: 1; }
+  .activity-time { color: #8b8fa3; font-size: 0.85em; }
+
+  footer {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: #8b8fa3;
+    padding-top: 16px;
+    border-top: 1px solid #2a2d3a;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>📚 Ritmo di Studio</h1>
+    <p class="subtitle">1ª Media · Firenze</p>
+    <span class="badge">Anno scolastico 2026–27</span>
+  </header>
+
+  <!-- THE BIG PICTURE -->
+  <div class="card">
+    <div class="card-title"><span>🎯</span> Il Quadro</div>
+    <p>Medie significa più materie, più compiti, più responsabilità. Ma il segreto non è studiare di più — è <strong>studiare con più metodo</strong>. Piccoli cambiamenti, ogni giorno.</p>
+    <div class="tip-box">
+      <strong>La regola d'oro:</strong> 25 minuti di concentrazione vera valgono più di 2 ore passate a guardare il telefono tra una riga e l'altra.
+    </div>
+  </div>
+
+  <!-- WEEKLY SCHEDULE -->
+  <div class="card">
+    <div class="card-title"><span>🗓️</span> La Settimana Tipo</div>
+
+    <h2>Quando arrivi a casa (dopo scuola)</h2>
+    <table class="routine-table">
+      <tr><th>Ora</th><th>Cosa</th><th>Nota</th></tr>
+      <tr>
+        <td>13:30–14:00</td>
+        <td>Pranzo + pausa reale</td>
+        <td>Niente studio qui — mangia e stacca</td>
+      </tr>
+      <tr>
+        <td>14:00–15:30</td>
+        <td>📝 Studio del pomeriggio</td>
+        <td class="now">Il momento migliore — cervello ancora fresco</td>
+      </tr>
+      <tr>
+        <td>15:30</td>
+        <td>🚪 Stop studio</td>
+        <td>Uscire, sport, hobby, riposo</td>
+      </tr>
+    </table>
+
+    <h2>Nei giorni con attività (balletto / piano)</h2>
+    <p>Nei giorni di Sport o Musica, il pomeriggio studio si accorcia. Va bene — l'importante è fare <strong>almeno una cosa al giorno</strong>, anche solo 20 minuti.</p>
+
+    <div class="activity-row">
+      <span class="activity-day">Lunedì</span>
+      <span class="activity-name">Balletto</span>
+      <span class="activity-time">Pomeriggio</span>
+    </div>
+    <div class="activity-row">
+      <span class="activity-day">Martedì</span>
+      <span class="activity-name">—</span>
+      <span class="activity-time">Nessuna attività</span>
+    </div>
+    <div class="activity-row">
+      <span class="activity-day">Mercoledì</span>
+      <span class="activity-name">Balletto</span>
+      <span class="activity-time">Pomeriggio</span>
+    </div>
+    <div class="activity-row">
+      <span class="activity-day">Giovedì</span>
+      <span class="activity-name">Piano</span>
+      <span class="activity-time">Pomeriggio</span>
+    </div>
+    <div class="activity-row">
+      <span class="activity-day">Venerdì</span>
+      <span class="activity-name">Balletto</span>
+      <span class="activity-time">Pomeriggio</span>
+    </div>
+    <div class="activity-row">
+      <span class="activity-day">Sabato</span>
+      <span class="activity-name">—</span>
+      <span class="activity-time">Libero</span>
+    </div>
+    <div class="activity-row">
+      <span class="activity-day">Domenica</span>
+      <span class="activity-name">—</span>
+      <span class="activity-time">Riposo o ripasso leggero</span>
+    </div>
+  </div>
+
+  <!-- DAILY STUDY METHOD -->
+  <div class="card">
+    <div class="card-title"><span>🧠</span> Il Metodo — Ogni Giorno</div>
+
+    <h2>Come studiare (il metodo)</h2>
+    <ol style="margin-left:20px;">
+      <li><strong>Prepari il tavolo:</strong> niente telefono in vista, acqua a portata, tutto il materiale pronto. Se il telefono è nella stanza, mettilo in un'altra stanza o a faccia in giù nell'armadio.</li>
+      <li><strong>Una materia alla volta:</strong> non saltare da geometria a italiano a scienze. Completa una sezione, poi cambia.</li>
+      <li><strong>Tecnica 25+5:</strong> 25 minuti di studio vero, poi 5 minuti di pausa. In quei 5 minuti: alzati, bevi acqua, guarda fuori dalla finestra. Non aprire il telefono.</li>
+      <li><strong>Dopo ogni sessione:</strong> scrivi sul foglio cosa hai fatto oggi — così papà e mamma vedono il lavoro (e tu vedi i progressi).</li>
+    </ol>
+
+    <div class="priorities">
+      <div class="priority">
+        <div class="priority-num">1</div>
+        <div class="priority-text">Compiti assegnati dal professore</div>
+      </div>
+      <div class="priority">
+        <div class="priority-num">2</div>
+        <div class="priority-text">Ripasso della lezione del giorno</div>
+      </div>
+      <div class="priority">
+        <div class="priority-num">3</div>
+        <div class="priority-text">Preparare il giorno dopo</div>
+      </div>
+      <div class="priority">
+        <div class="priority-num">4</div>
+        <div class="priority-text">Ripasso a lungo termine (週末)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKEND -->
+  <div class="card">
+    <div class="card-title"><span>🌙</span> Weekend — Sabato e Domenica</div>
+    <p>Il weekend è per riposare E per rimanere in ritmo. L'ideale:</p>
+    <ul>
+      <li><strong>Sabato mattina:</strong> 30–45 minuti di ripasso leggero (geometria, vocabulario, date di storia). Niente di pesante.</li>
+      <li><strong>Domenica sera:</strong> 15 minuti per guardare i compiti della settimana e preparare lo zaino. Lo zaino pronto = lunedì mattina senza stress.</li>
+    </ul>
+    <div class="warning-box">
+      <strong>⚠️ Attenzione alla domenica sera:</strong> l'ultimo momento per fare i compiti è sabato sera, non domenica alle 22. Non c'è niente di peggio che arrivare a scuola stanca perché hai studiato fino a tardi.
+    </div>
+  </div>
+
+  <!-- STUDY TOOLS -->
+  <div class="card">
+    <div class="card-title"><span>🛠️</span> I Tuoi Strumenti</div>
+    <p>Qui su <strong>teresa-study</strong> hai già tanto materiale. Usali!</p>
+    <ul>
+      <li>📐 <strong>Geometria:</strong> mindmap U2 + U3 → flashcard → quiz misto prima del compito</li>
+      <li>📜 <strong>Storia:</strong> lezioni, flashcard, quiz — ripassa ogni settimana, non solo quando c'è il compito</li>
+      <li>🗺️ <strong>Geografia:</strong> mappe e schede regione per regione</li>
+      <li>🔬 <strong>Scienze:</strong> unità dal libro con spiegazioni chiare</li>
+      <li>📝 <strong>Italiano + Grammatica:</strong> schede ed epica</li>
+    </ul>
+    <p style="margin-top:12px;font-size:0.85em;color:#8b8fa3;">→ <strong>Vai a:</strong> <a href="index.html" style="color:#60a5fa;">📚 Ripasso — index completo</a></p>
+  </div>
+
+  <!-- CHECKLIST SETUP -->
+  <div class="card">
+    <div class="card-title"><span>✅</span> Checklist — Prima Settimana (Sep 15–19)</div>
+    <ul class="checklist">
+      <li>Tavolo di studio libero, luce buona, telefono in altra stanza</li>
+      <li>Zaino pronto la sera prima (domenica sera)</li>
+      <li>Compiti scritti sul quaderno dei compiti, non solo in testa</li>
+      <li>Almeno 1 argomento ripassato sabato mattina (20–30 min)</li>
+      <li>Telefono lontano durante lo studio (armadio, altra stanza)</li>
+      <li>Acqua sul tavolo mentre studi</li>
+    </ul>
+  </div>
+
+  <!-- POMODORO TIP -->
+  <div class="card">
+    <div class="card-title"><span>🍅</span> La Tecnica Pomodoro</div>
+    <p>Funziona così:</p>
+    <ul style="margin-left:20px;">
+      <li>Scegli cosa studiare</li>
+      <li>Imposta un timer di <strong>25 minuti</strong> (va bene quello del telefono, ma il telefono resta a faccia in giù)</li>
+      <li>Studia solo quell'argomento fino a quando suona</li>
+      <li>Quando suona: <strong>5 minuti di pausa</strong> — alzati, cammina, bevi</li>
+      <li>Dopo 4 "pomodori" (100 min): pausa lunga di 15–30 min</li>
+    </ul>
+    <p>Ogni pomeriggio puoi fare 2 o 3 pomodori — bastano 50–75 minuti di studio vero. È molto più di quello che sembra.</p>
+  </div>
+
+  <footer>
+    ♜ Creato da Rook per Teresa · Anno scolastico 2026–27<br>
+    Ricorda: costanza batte intensità. Ogni giorno un po' è meglio che un giorno tanto e poi niente.
+  </footer>
+
+</div>
+</body>
+</html>

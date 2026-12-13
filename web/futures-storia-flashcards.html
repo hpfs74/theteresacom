@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🃏 Flashcards Storia | Teresa</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f0f23; color: #eee; min-height: 100vh; padding: 20px; }
+.back { color: #8a8aaa; text-decoration: none; font-size: 0.9em; margin-bottom: 16px; display: inline-block; }
+h1 { color: #ffd700; text-align: center; font-size: 1.8em; margin-bottom: 6px; }
+.subtitle { color: #888; text-align: center; margin-bottom: 28px; font-size: 0.95em; }
+.stats { display: flex; justify-content: center; gap: 24px; margin-bottom: 28px; font-size: 0.85em; color: #666; }
+.stats span { color: #ffd700; font-weight: 700; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto; }
+.flashcard { background: #1e1e3f; border-radius: 14px; padding: 16px 18px; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; position: relative; }
+.flashcard:hover { border-color: #ffd700; transform: translateY(-2px); }
+.flashcard .num { font-size: 0.7em; color: #ffd700; font-weight: 700; margin-bottom: 6px; }
+.flashcard .tag { position: absolute; top: 12px; right: 12px; font-size: 0.65em; background: #ffd70022; color: #ffd700; padding: 2px 7px; border-radius: 20px; }
+.flashcard .q { font-size: 0.95em; font-weight: 600; color: #ddd; line-height: 1.4; margin-bottom: 10px; }
+.flashcard .a { font-size: 0.88em; color: #aaa; line-height: 1.5; display: none; padding-top: 8px; border-top: 1px solid #333; }
+.flashcard.open .a { display: block; }
+.flashcard.open .q { color: #ffd700; }
+.tap-hint { text-align: center; color: #555; font-size: 0.8em; margin-top: 20px; }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← Torna all'indice</a>
+<h1>🃏 Flashcards — Storia</h1>
+<p class="subtitle">Futures Lezioni 1 e 3 · 21 cards · tocca per rivelare</p>
+
+<div class="card-grid">
+
+<!-- LEZIONE 1 -->
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F1</div>
+  <div class="tag">L1</div>
+  <div class="q">Cos'è una monarchia nazionale?</div>
+  <div class="a">Uno Stato con un solo popolo, una sola lingua e un potere centrale nel re. Diversa dal feudalesimo dove il potere era diviso tra molti signori.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F2</div>
+  <div class="tag">L1</div>
+  <div class="q">Chi ha conquistato l'Inghilterra e quando?</div>
+  <div class="a">I Normanni, guidati da <strong>Guglielmo il Conquistatore</strong>, nel <strong>1066</strong> (battaglia di Hastings).</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F3</div>
+  <div class="tag">L1</div>
+  <div class="q">Cos'è il Domesday Book?</div>
+  <div class="a">Un catasto compilato da Guglielmo il Conquistatore per registrare le proprietà terriere e imporre tasse.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F4</div>
+  <div class="tag">L1</div>
+  <div class="q">Da cosa era formato il parlamento inglese?</div>
+  <div class="a">Camera dei <strong>Lords</strong> (nobili e clero) + Camera dei <strong>Comuni</strong> (rappresentanti delle città).</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F5</div>
+  <div class="tag">L1</div>
+  <div class="q">Cos'è la Magna Charta? Quando?</div>
+  <div class="a">"Grande Carta delle Libertà" — documento del <strong>1215</strong> firmato da Re Giovanni Senza Terra. Limita il potere del re: non può arrestare senza motivo, non può imporre tasse senza consenso, garantisce processo giusto.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F6</div>
+  <div class="tag">L1</div>
+  <div class="q">Perché la Magna Charta è importante?</div>
+  <div class="a">È considerata la <strong>prima costituzione della storia</strong>: il sovrano è soggetto alla legge.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F7</div>
+  <div class="tag">L1</div>
+  <div class="q">Cos'è la monarchia assoluta?</div>
+  <div class="a">Un tipo di monarchia dove il re ha tutto il potere, senza limiti. Esempio: Francia con Filippo il Bello.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F8</div>
+  <div class="tag">L1</div>
+  <div class="q">Chi erano gli "Stati Generali" in Francia?</div>
+  <div class="a">Un'assemblea con rappresentanti di nobili, clero e borghesia. Non aveva vero potere decisionale — il re li convocava per avere supporto.</div>
+</div>
+
+<!-- LEZIONE 3 -->
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F9</div>
+  <div class="tag">L3</div>
+  <div class="q">Quando dura la Guerra dei Cent'anni?</div>
+  <div class="a"><strong>1337–1453</strong> (116 anni!)</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F10</div>
+  <div class="tag">L3</div>
+  <div class="q">Chi combatte contro chi?</div>
+  <div class="a"><strong>Inghilterra</strong> contro <strong>Francia</strong> (+ Ducati di Borgogna alleati degli inglesi).</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F11</div>
+  <div class="tag">L3</div>
+  <div class="q">Perché è iniziata la Guerra dei Cent'anni?</div>
+  <div class="a">Gli inglesi avevano ancora possessi in Francia (Bordeaux, Calais) e volevano controllare il Canale della Manica.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F12</div>
+  <div class="tag">L3</div>
+  <div class="q">Cosa successe ad Azincourt nel 1415?</div>
+  <div class="a">I francesi persero gravemente. I Ducati di Borgogna erano alleati degli inglesi. Parigi fu conquistata dagli inglesi.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F13</div>
+  <div class="tag">L3</div>
+  <div class="q">Chi era Giovanna d'Arco?</div>
+  <div class="a">Una giovane contadina francese di <strong>17 anni</strong>, mandata da Dio per salvare la Francia. Soprannome: "Jeannette la Pucelle". Guidò la resistenza e liberò Orléans nel 1429. Carlo VII la mise a capo dell'esercito.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F14</div>
+  <div class="tag">L3</div>
+  <div class="q">Cosa successe a Giovanna d'Arco?</div>
+  <div class="a">Fu catturata dai burgundi, venduta agli inglesi e bruciata come eretica nel <strong>1431</strong>.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F15</div>
+  <div class="tag">L3</div>
+  <div class="q">Come finisce la guerra nel 1453?</div>
+  <div class="a">La Francia riconquista tutto il territorio. Le pretese inglesi in Francia finiscono. <strong>Vince la Francia</strong>.</div>
+</div>
+
+<!-- NASCITA SPAGNA -->
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F16</div>
+  <div class="tag">L3</div>
+  <div class="q">Quali erano i tre regni cristiani della penisola iberica?</div>
+  <div class="a"><strong>Castiglia</strong>, <strong>Portogallo</strong>, <strong>Aragona</strong> (capitale: Barcellona, conquistò Baleari, Sicilia, Sardegna).</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F17</div>
+  <div class="tag">L3</div>
+  <div class="q">Cosa erano le Cortes?</div>
+  <div class="a">Assemblee formate da nobili, clero e città. Approvavano leggi e tasse. I sovrani le dovevano convocare per rafforzare il potere reale.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F18</div>
+  <div class="tag">L3</div>
+  <div class="q">Quando si uniscono Aragona e Castiglia?</div>
+  <div class="a"><strong>1469</strong> — matrimonio di <strong>Ferdinando d'Aragona</strong> e <strong>Isabella di Castiglia</strong>.</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F19</div>
+  <div class="tag">L3</div>
+  <div class="q">Quando cade l'ultimo regno arabo in Spagna?</div>
+  <div class="a"><strong>1492</strong> — cade <strong>Granada</strong>, si forma il Regno di Spagna unificato.</div>
+</div>
+
+<!-- RUSSIA -->
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F20</div>
+  <div class="tag">L3</div>
+  <div class="q">Cos'era il Principato di Novgorod?</div>
+  <div class="a">Stato russo del nord che prevalse dopo le invasioni mongole. Il sovrano più famoso è <strong>Alessandro Nevskij</strong> (1236–1263).</div>
+</div>
+
+<div class="flashcard" onclick="this.classList.toggle('open')">
+  <div class="num">F21</div>
+  <div class="tag">L3</div>
+  <div class="q">Chi era Alessandro Nevskij?</div>
+  <div class="a">Signore di Novgorod che sconfisse svedesi e tedeschi a occidente e fece buoni affari con i Mongoli. I suoi successori si trasferirono a Mosca.</div>
+</div>
+
+</div>
+
+<p class="tap-hint">👆 Tocca una card per rivelare la risposta</p>
+<p style="text-align:center; color:#444; margin-top: 36px; font-size: 0.8em;">Buon ripasso! 🍀 — thteresa.com</p>
+</body>
+</html>

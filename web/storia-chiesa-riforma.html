@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⛪ Storia — La crisi e la riforma della Chiesa</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f4f8; color: #333; }
+  .tabs { display: flex; justify-content: center; gap: 10px; padding: 20px; background: #4a1d96; flex-wrap: wrap; }
+  .tab { padding: 12px 24px; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600; color: white; background: rgba(255,255,255,0.15); transition: all 0.3s; }
+  .tab:hover { background: rgba(255,255,255,0.25); }
+  .tab.active { background: #6b21a8; }
+  h1 { text-align: center; padding: 20px; background: #4a1d96; color: white; margin: 0; font-size: 24px; }
+  h1 span { font-size: 36px; }
+  .section { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+  .topic-card { background: white; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-left: 6px solid; }
+  .topic-card.crisi { border-color: #e53e3e; }
+  .topic-card.imperatori { border-color: #ed8936; }
+  .topic-card.cluny { border-color: #38a169; }
+  .topic-card.gregorio { border-color: #6b21a8; }
+  .topic-card.riforma { border-color: #3182ce; }
+  .topic-title { font-size: 22px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .topic-title .emoji { font-size: 30px; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .info-box { background: #f8fafc; border-radius: 10px; padding: 14px; }
+  .info-box .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #888; font-weight: 600; }
+  .info-box .value { font-size: 15px; font-weight: 600; margin-top: 4px; }
+  .info-box .detail { font-size: 13px; color: #666; margin-top: 2px; }
+  .fun-fact { background: #faf5ff; border-radius: 10px; padding: 14px; margin-top: 12px; font-size: 14px; }
+  .fun-fact::before { content: "⛪ "; }
+  .central-theme { background: linear-gradient(135deg, #4a1d96, #6b21a8); color: white; border-radius: 20px; padding: 28px; text-align: center; margin-bottom: 28px; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .central-theme h2 { font-size: 26px; margin-bottom: 8px; }
+  .central-theme p { font-size: 16px; opacity: 0.9; }
+  .schema-box { background: white; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+  .schema-box h3 { font-size: 18px; margin-bottom: 16px; text-align: center; color: #4a1d96; }
+  .schema-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .schema-col { background: #f8fafc; border-radius: 12px; padding: 16px; text-align: center; }
+  .schema-col h4 { margin-bottom: 8px; color: #6b21a8; }
+  .schema-col .big { font-size: 28px; font-weight: 700; color: #2c3e50; }
+  .schema-col .sub { font-size: 13px; color: #666; margin-top: 4px; }
+  /* FLASHCARDS */
+  .flashcards { display: flex; flex-direction: column; align-items: center; padding: 30px 20px; }
+  .card-counter { font-size: 14px; color: #888; margin-bottom: 10px; }
+  .card-category { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #888; margin-bottom: 10px; font-weight: 600; }
+  .flashcard { width: 100%; max-width: 500px; height: 280px; perspective: 1000px; cursor: pointer; margin-bottom: 20px; }
+  .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+  .flashcard-front { background: linear-gradient(135deg, #4a1d96 0%, #6b21a8 100%); color: white; }
+  .flashcard-front .question { font-size: 20px; font-weight: 600; line-height: 1.4; }
+  .flashcard-front .hint { font-size: 13px; opacity: 0.7; margin-top: 15px; }
+  .flashcard-back { background: white; transform: rotateY(180deg); }
+  .flashcard-back .answer { font-size: 20px; font-weight: 700; color: #2c3e50; }
+  .flashcard-back .extra { font-size: 14px; color: #666; margin-top: 10px; line-height: 1.5; }
+  .card-nav { display: flex; gap: 12px; align-items: center; }
+  .card-btn { padding: 12px 28px; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.2s; }
+  .card-btn.prev { background: #ecf0f1; color: #2c3e50; }
+  .card-btn.next { background: #6b21a8; color: white; }
+  .card-btn:hover { transform: scale(1.05); }
+  .card-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .shuffle-btn { margin-top: 15px; padding: 10px 20px; border: 2px solid #ddd; border-radius: 20px; background: white; cursor: pointer; font-size: 14px; }
+  .shuffle-btn:hover { border-color: #6b21a8; }
+  /* QUIZ */
+  .quiz { max-width: 600px; margin: 0 auto; padding: 30px 20px; }
+  .quiz-question { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+  .quiz-q { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt { padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 12px; cursor: pointer; font-size: 15px; transition: all 0.2s; background: white; text-align: left; }
+  .quiz-opt:hover { border-color: #6b21a8; background: #faf5ff; }
+  .quiz-opt.correct { border-color: #27ae60; background: #d4edda; }
+  .quiz-opt.wrong { border-color: #e74c3c; background: #f8d7da; }
+  .quiz-opt.disabled { pointer-events: none; }
+  .quiz-score { text-align: center; font-size: 20px; font-weight: 600; padding: 20px; }
+  .quiz-restart { display: block; margin: 15px auto; padding: 12px 30px; border: none; border-radius: 25px; background: #6b21a8; color: white; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .back-link { display: block; text-align: center; padding: 20px; color: #4a1d96; text-decoration: none; font-weight: 600; }
+  .back-link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<h1><span>⛪</span> La crisi e la riforma della Chiesa</h1>
+<div class="tabs">
+  <button class="tab active" onclick="showSection('mappa')">🗺️ Mappa</button>
+  <button class="tab" onclick="showSection('flashcards')">🃏 Flashcards</button>
+  <button class="tab" onclick="showSection('quiz')">✅ Quiz</button>
+</div>
+
+<!-- MAPPA -->
+<div id="mappa" class="section active">
+  <div class="central-theme">
+    <h2>⛪ Papi e Imperatori</h2>
+    <p>La crisi spirituale · Cluny · Gregorio VII · Il Dictatus Papae · La riforma della Chiesa</p>
+  </div>
+
+  <div class="topic-card crisi">
+    <div class="topic-title"><span class="emoji">😟</span> La crisi spirituale della Chiesa</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="label">Simonia</div><div class="value">Vendita di cariche religiose</div><div class="detail">Comprare o vendere incarichi ecclesiastici per denaro. Dal nome di Simon Mago.</div></div>
+      <div class="info-box"><div class="label">Nepotismo</div><div class="value">Favoritismi a parenti e amici</div><div class="detail">I chierici assegnavano beni e proprietà della Chiesa ad amici e familiari.</div></div>
+      <div class="info-box"><div class="label">Celibato ignorato</div><div class="value">Preti con mogli e figli</div><div class="detail">Molti sacerdoti non rispettavano il celibato e vivevano come nobili laici.</div></div>
+      <div class="info-box"><div class="label">Caos al vertice</div><div class="value">28 papi in 100 anni</div><div class="detail">Tra l'855 e il 955 ci furono 28 papi: alcuni deposti, imprigionati o assassinati.</div></div>
+    </div>
+    <div class="fun-fact">Il clero si comportava da uomini di potere, non da guide spirituali: pensavano ai soldi e al potere, non alla fede!</div>
+  </div>
+
+  <div class="topic-card imperatori">
+    <div class="topic-title"><span class="emoji">👑</span> Il ruolo degli Imperatori</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="label">Ottone I</div><div class="value">Nomina vescovi e papa</div><div class="detail">L'imperatore germanico sceglieva direttamente vescovi e persino il papa.</div></div>
+      <div class="info-box"><div class="label">Vescovi-conti</div><div class="value">Vescovi con ruolo politico</div><div class="detail">Gestivano feudi per conto dell'imperatore, scelti per abilità politica non per devozione.</div></div>
+      <div class="info-box"><div class="label">Vantaggio imperiale</div><div class="value">Il feudo tornava all'imperatore</div><div class="detail">Senza figli legittimi, alla morte del vescovo il feudo ritornava automaticamente all'imperatore.</div></div>
+    </div>
+    <div class="fun-fact">Un vescovo fedele all'imperatore era il vassallo perfetto: gestiva il feudo, non aveva eredi, e alla sua morte tutto tornava al sovrano!</div>
+  </div>
+
+  <div class="topic-card cluny">
+    <div class="topic-title"><span class="emoji">🕊️</span> La riforma da Cluny (910)</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="label">Monastero di Cluny</div><div class="value">Borgogna, Francia — anno 910</div><div class="detail">Centro della riforma della Chiesa: più moralità, severità, autonomia dai signori feudali.</div></div>
+      <div class="info-box"><div class="label">Camaldolesi</div><div class="value">San Romualdo — 1012</div><div class="detail">Fondati a Camaldoli, in Toscana. Vita eremitica e contemplativa.</div></div>
+      <div class="info-box"><div class="label">Certosini</div><div class="value">San Bruno — 1084</div><div class="detail">Fondati a La Chartreuse (Francia). Silenzio assoluto, preghiera, penitenza.</div></div>
+      <div class="info-box"><div class="label">Cistercensi</div><div class="value">San Bernardo — 1098</div><div class="detail">Fondati in Borgogna. Lavoro agricolo, bonifiche, aziende agricole efficienti.</div></div>
+    </div>
+    <div class="fun-fact">I Cistercensi di San Bernardo trasformarono terre incolte e paludose in campi fertili: veri imprenditori agricoli del Medioevo!</div>
+  </div>
+
+  <div class="schema-box">
+    <h3>⚔️ Il conflitto: Papa vs Imperatore</h3>
+    <div class="schema-cols">
+      <div class="schema-col">
+        <h4>🏰 L'Imperatore vuole</h4>
+        <div class="big">👨‍⚖️</div>
+        <div class="sub">Nominare vescovi e papa<br>Controllare la Chiesa<br>Usare i vescovi come vassalli<br>Mantenere il potere sui feudi</div>
+      </div>
+      <div class="schema-col">
+        <h4>✝️ Il Papa vuole</h4>
+        <div class="big">✝️</div>
+        <div class="sub">Libertà dalla politica<br>Nominare autonomamente i vescovi<br>Superiorità su ogni potere<br>Tornare alla missione spirituale</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card gregorio">
+    <div class="topic-title"><span class="emoji">✝️</span> Gregorio VII e il Dictatus Papae (1075)</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="label">Chi era</div><div class="value">Ex monaco Ildebrando di Soana</div><div class="detail">Divenne papa con il nome Gregorio VII. Austero, determinato, riformatore.</div></div>
+      <div class="info-box"><div class="label">Dictatus Papae (1075)</div><div class="value">Superiorità assoluta del papa</div><div class="detail">Solo il papa può consacrare e deporre i sovrani. Ogni potere sulla terra viene da Dio.</div></div>
+      <div class="info-box"><div class="label">La scomunica</div><div class="value">Arma contro i sovrani</div><div class="detail">Lo scomunicato è escluso dai fedeli. I sudditi non devono obbedire a un re scomunicato.</div></div>
+    </div>
+    <div class="fun-fact">Con la scomunica, Gregorio VII toglieva la legittimità ai re: i sudditi non erano più obbligati a obbedirgli. Un'arma devastante!</div>
+  </div>
+
+  <div class="topic-card riforma">
+    <div class="topic-title"><span class="emoji">📜</span> La riforma gregoriana</div>
+    <div class="info-grid">
+      <div class="info-box"><div class="label">Tribunali ecclesiastici</div><div class="value">Giustizia separata</div><div class="detail">Giudici della Chiesa separati da quelli civili, per giudicare i religiosi.</div></div>
+      <div class="info-box"><div class="label">Diritto canonico</div><div class="value">Leggi solo per il clero</div><div class="detail">Un sistema di leggi specifiche per i religiosi, diverso dal diritto civile.</div></div>
+      <div class="info-box"><div class="label">Celibato obbligatorio</div><div class="value">Stop alle famiglie dei preti</div><div class="detail">Per non sprecare le ricchezze della Chiesa in famiglie e figli dei sacerdoti.</div></div>
+      <div class="info-box"><div class="label">Autorità sui concili</div><div class="value">Solo il papa decide</div><div class="detail">Il papa aveva autorità assoluta sulle assemblee di vescovi (concili).</div></div>
+    </div>
+    <div class="fun-fact">L'obiettivo di Gregorio VII era liberare la Chiesa dal potere dei re, per tornare alla vera missione: Vangelo, preghiera e aiuto ai poveri.</div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="flashcards" class="section">
+  <div class="flashcards">
+    <div class="card-category" id="fc-cat"></div>
+    <div class="card-counter" id="fc-counter"></div>
+    <div class="flashcard" id="fc" onclick="flipCard()">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="question" id="fc-q"></div><div class="hint">👆 Tocca per girare</div></div>
+        <div class="flashcard-back"><div class="answer" id="fc-a"></div><div class="extra" id="fc-extra"></div></div>
+      </div>
+    </div>
+    <div class="card-nav">
+      <button class="card-btn prev" id="fc-prev" onclick="prevCard()">⬅️ Indietro</button>
+      <button class="card-btn next" id="fc-next" onclick="nextCard()">Avanti ➡️</button>
+    </div>
+    <button class="shuffle-btn" onclick="shuffleCards()">🔀 Mescola</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="quiz" id="quiz-container"></div>
+</div>
+
+<a href="index.html" class="back-link">← Torna all'indice</a>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// FLASHCARDS
+const cards = [
+  { cat: "La crisi", q: "Cos'è la simonia?", a: "La compravendita di cariche ecclesiastiche", extra: "Il nome viene da Simon Mago, che cercò di comprare i poteri apostolici da san Pietro." },
+  { cat: "La crisi", q: "Cos'è il nepotismo?", a: "Favorire amici e parenti con beni della Chiesa", extra: "I chierici assegnavano proprietà e cariche ai propri cari, invece di usarle per i fedeli." },
+  { cat: "La crisi", q: "Quanti papi ci furono tra l'855 e il 955?", a: "28 papi in 100 anni", extra: "Alcuni furono deposti, imprigionati o assassinati: era il caos totale nella Chiesa." },
+  { cat: "La crisi", q: "Perché molti sacerdoti non rispettavano il celibato?", a: "Vivevano come nobili laici, con mogli e figli", extra: "Il clero si comportava da uomini di potere, non da guide spirituali." },
+  { cat: "Gli imperatori", q: "Che cosa fece Ottone I con la Chiesa?", a: "Cominciò a nominare vescovi e il papa stesso", extra: "Gli imperatori preferivano vescovi fedeli a loro, capaci politicamente, non i più devoti." },
+  { cat: "Gli imperatori", q: "Chi erano i vescovi-conti?", a: "Vescovi con funzioni politiche e militari", extra: "Gestivano feudi per l'imperatore. Senza figli legittimi, alla loro morte il feudo tornava all'imperatore." },
+  { cat: "Cluny", q: "Dove e quando nacque la riforma della Chiesa?", a: "Monastero di Cluny, Borgogna, anno 910", extra: "Da Cluny si diffuse in tutta Europa il movimento per una Chiesa più pura e autonoma." },
+  { cat: "Cluny", q: "Chi fondò i Camaldolesi?", a: "San Romualdo nel 1012, a Camaldoli (Toscana)", extra: "Ordine eremitico: vita ritirata, preghiera, penitenza." },
+  { cat: "Cluny", q: "Chi fondò i Certosini?", a: "San Bruno nel 1084, in Francia", extra: "Vita di silenzio assoluto e preghiera nel monastero di La Chartreuse." },
+  { cat: "Cluny", q: "Cosa fecero i Cistercensi per l'economia medievale?", a: "Bonificarono terre e crearono aziende agricole", extra: "San Bernardo guidò i Cistercensi a trasformare paludi e terreni incolti in campi fertili." },
+  { cat: "Gregorio VII", q: "Chi era Gregorio VII?", a: "Papa (ex monaco Ildebrando di Soana)", extra: "Austero e determinato, volle liberare la Chiesa dal controllo degli imperatori." },
+  { cat: "Gregorio VII", q: "Cos'era il Dictatus Papae (1075)?", a: "Il documento che proclamava la superiorità assoluta del papa", extra: "Solo il papa può consacrare e deporre i sovrani, perché ogni potere viene da Dio." },
+  { cat: "Gregorio VII", q: "Cos'è la scomunica?", a: "L'esclusione dalla comunità dei fedeli", extra: "I sudditi non erano più obbligati a obbedire a un sovrano scomunicato: un'arma potentissima." },
+  { cat: "La riforma", q: "Cosa sono i tribunali ecclesiastici?", a: "Tribunali della Chiesa separati da quelli civili", extra: "Creati da Gregorio VII per giudicare i religiosi secondo il diritto canonico." },
+  { cat: "La riforma", q: "Cos'è il diritto canonico?", a: "Leggi specifiche valide solo per il clero", extra: "Un sistema giuridico separato da quello civile, applicato dai tribunali ecclesiastici." },
+  { cat: "La riforma", q: "Perché Gregorio VII impose il celibato obbligatorio?", a: "Per evitare che le ricchezze della Chiesa finissero alle famiglie dei preti", extra: "Con il celibato, nessun sacerdote poteva avere figli a cui trasmettere beni ecclesiastici." },
+  { cat: "La riforma", q: "Qual era l'obiettivo finale della riforma gregoriana?", a: "Liberare la Chiesa dall'influenza del potere politico", extra: "Il papa voleva che la Chiesa tornasse alla sua vera missione: Vangelo, preghiera, aiuto ai poveri." },
+];
+
+let currentCard = 0;
+function renderCard() {
+  const c = cards[currentCard];
+  document.getElementById('fc-cat').textContent = c.cat;
+  document.getElementById('fc-counter').textContent = (currentCard + 1) + ' / ' + cards.length;
+  document.getElementById('fc-q').textContent = c.q;
+  document.getElementById('fc-a').textContent = c.a;
+  document.getElementById('fc-extra').textContent = c.extra;
+  document.getElementById('fc').classList.remove('flipped');
+  document.getElementById('fc-prev').disabled = currentCard === 0;
+  document.getElementById('fc-next').disabled = currentCard === cards.length - 1;
+}
+function flipCard() { document.getElementById('fc').classList.toggle('flipped'); }
+function nextCard() { if (currentCard < cards.length - 1) { currentCard++; renderCard(); } }
+function prevCard() { if (currentCard > 0) { currentCard--; renderCard(); } }
+function shuffleCards() {
+  for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+  currentCard = 0; renderCard();
+}
+renderCard();
+
+// QUIZ
+const quizQuestions = [
+  { q: "Cos'è la simonia?", opts: ["Il rispetto del celibato da parte dei preti", "La compravendita di cariche ecclesiastiche per denaro", "La nomina del papa da parte dell'imperatore", "Un nuovo ordine monastico"], correct: 1 },
+  { q: "Quanti papi ci furono tra l'855 e il 955?", opts: ["5", "12", "28", "50"], correct: 2 },
+  { q: "Perché gli imperatori preferivano nominare vescovi-conti?", opts: ["Perché erano più devoti", "Perché pagavano più tasse", "Perché senza figli legittimi il feudo tornava all'imperatore alla loro morte", "Per rispettare la tradizione romana"], correct: 2 },
+  { q: "Dove fu fondato il monastero di Cluny?", opts: ["In Toscana (Italia)", "In Borgogna (Francia)", "In Sassonia (Germania)", "In Castiglia (Spagna)"], correct: 1 },
+  { q: "Chi fondò i Camaldolesi?", opts: ["San Bernardo", "San Bruno di Colonia", "San Romualdo", "Gregorio VII"], correct: 2 },
+  { q: "Cos'era il Dictatus Papae (1075)?", opts: ["Un libro di preghiere medievali", "Un accordo di pace tra papa e imperatore", "Il documento con cui Gregorio VII proclamava la superiorità assoluta del papa", "Una raccolta di leggi civili del Medioevo"], correct: 2 },
+  { q: "Cosa succede a chi viene scomunicato?", opts: ["Deve pagare una multa alla Chiesa", "Viene escluso dalla comunità dei fedeli e nessuno deve obbedirgli", "Deve partire per la crociata", "Viene imprigionato nel palazzo papale"], correct: 1 },
+  { q: "Cosa sono i tribunali ecclesiastici?", opts: ["Tribunali dell'imperatore per giudicare i papi", "Assemblee di vescovi per eleggere il papa", "Tribunali della Chiesa separati da quelli civili per giudicare i religiosi", "Corti reali che applicano le leggi romane"], correct: 2 },
+  { q: "Cos'è il diritto canonico?", opts: ["Le antiche leggi dell'Impero Romano", "Leggi valide solo per il clero, diverse da quelle civili", "Le regole dei tornei cavallereschi", "Il codice penale del papa"], correct: 1 },
+  { q: "Quale contributo diedero i Cistercensi all'economia medievale?", opts: ["Costruirono le prime università", "Svilupparono rotte commerciali marittime", "Bonificarono terre e crearono aziende agricole efficienti", "Crearono le prime monete d'oro"], correct: 2 },
+  { q: "Cos'era il nepotismo?", opts: ["Un tipo di tassa sulla Chiesa", "La pratica di favorire amici e parenti con beni e cariche ecclesiastiche", "Un ordine monastico medievale", "Un tipo di scomunica"], correct: 1 },
+  { q: "Perché Gregorio VII impose l'obbligo del celibato?", opts: ["Per punire i preti più ribelli", "Per evitare che le ricchezze della Chiesa finissero alle famiglie dei preti", "Per imitare i monaci orientali", "Per ridurre il numero di ecclesiastici"], correct: 1 },
+];
+
+let quizIndex = 0, quizScore = 0, quizAnswered = false;
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  if (quizIndex >= quizQuestions.length) {
+    const emoji = quizScore >= 10 ? '🏆' : quizScore >= 8 ? '👏' : quizScore >= 6 ? '👍' : '🌱';
+    container.innerHTML = '<div class="quiz-score">' + emoji + ' Hai risposto bene a ' + quizScore + ' su ' + quizQuestions.length + '!</div>'
+      + '<p style="text-align:center;color:#666;margin-top:8px">'
+      + (quizScore >= 10 ? "Fantastico! Sei pronta per l'interrogazione! 🌟" : quizScore >= 8 ? "Bravissima! Ottima preparazione!" : quizScore >= 6 ? "Bene! Ripassiamo qualche flash card?" : "Dai, ripassiamo le flash cards e riproviamo! 💪")
+      + '</p><button class="quiz-restart" onclick="restartQuiz()">🔄 Ricomincia</button>';
+    return;
+  }
+  const qq = quizQuestions[quizIndex]; quizAnswered = false;
+  let html = '<div class="card-counter" style="text-align:center;margin-bottom:10px">Domanda ' + (quizIndex + 1) + ' / ' + quizQuestions.length + ' — Punteggio: ' + quizScore + '</div>';
+  html += '<div class="quiz-question"><div class="quiz-q">' + qq.q + '</div><div class="quiz-options">';
+  for (let i = 0; i < qq.opts.length; i++) html += '<button class="quiz-opt" onclick="answerQuiz(' + i + ')">' + qq.opts[i] + '</button>';
+  html += '</div></div>';
+  container.innerHTML = html;
+}
+function answerQuiz(idx) {
+  if (quizAnswered) return; quizAnswered = true;
+  const qq = quizQuestions[quizIndex];
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns.forEach(function(b, i) { b.classList.add('disabled'); if (i === qq.correct) b.classList.add('correct'); });
+  if (idx !== qq.correct) btns[idx].classList.add('wrong');
+  if (idx === qq.correct) quizScore++;
+  setTimeout(function() { quizIndex++; renderQuiz(); }, 1200);
+}
+function restartQuiz() { quizIndex = 0; quizScore = 0; quizQuestions.sort(function() { return Math.random() - 0.5; }); renderQuiz(); }
+renderQuiz();
+</script>
+</body>
+</html>

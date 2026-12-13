@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📐 Geometria — Quiz Misto U2+U3</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #1a1a2e; color: #eee; }
+
+  .top-bar { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: #16213e; }
+  .top-bar a { color: rgba(255,255,255,0.7); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 20px; background: rgba(255,255,255,0.1); transition: background 0.2s; }
+  .top-bar a:hover { background: rgba(255,255,255,0.2); }
+  .top-bar h1 { flex: 1; text-align: center; font-size: 22px; color: white; }
+
+  .container { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+
+  .header { text-align: center; padding: 30px 20px; background: linear-gradient(135deg, #0f3460, #16213e); border-radius: 20px; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.1); }
+  .header h2 { font-size: 26px; margin-bottom: 8px; }
+  .header p { color: rgba(255,255,255,0.6); font-size: 14px; }
+  .badges { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.12); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge.u2 { color: #c39bd3; border: 1px solid #8e44ad; }
+  .badge.u3 { color: #85c1e9; border: 1px solid #2980b9; }
+
+  .progress-bar-wrap { background: rgba(255,255,255,0.1); border-radius: 10px; height: 10px; margin-bottom: 20px; overflow: hidden; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #8e44ad, #2980b9); border-radius: 10px; transition: width 0.4s ease; width: 0%; }
+  .progress-text { text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+
+  .question-card { background: #16213e; border-radius: 20px; padding: 24px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.06); }
+  .question-meta { display: flex; gap: 8px; margin-bottom: 14px; }
+  .q-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+  .q-badge.u2 { background: rgba(142,68,173,0.25); color: #c39bd3; }
+  .q-badge.u3 { background: rgba(41,128,185,0.25); color: #85c1e9; }
+  .q-badge.multi { background: rgba(39,174,96,0.25); color: #58d68d; }
+  .question-num { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.4); }
+  .question-text { font-size: 17px; font-weight: 600; line-height: 1.5; margin-bottom: 16px; }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt { padding: 13px 16px; border: 2px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer; font-size: 15px; transition: all 0.18s; background: rgba(255,255,255,0.04); text-align: left; display: flex; align-items: center; gap: 10px; }
+  .opt:hover:not(.disabled) { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); }
+  .opt.disabled { cursor: default; }
+  .opt.correct { border-color: #27ae60; background: rgba(39,174,96,0.2); color: #58d68d; }
+  .opt.wrong { border-color: #e74c3c; background: rgba(231,76,60,0.15); color: #ec7063; }
+  .opt-letter { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .opt.correct .opt-letter { background: #27ae60; color: white; }
+  .opt.wrong .opt-letter { background: #e74c3c; color: white; }
+
+  .explanation { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 14px; line-height: 1.5; display: none; }
+  .explanation.show { display: block; }
+  .explanation.ok { background: rgba(39,174,96,0.1); border-left: 3px solid #27ae60; color: #a9dfbf; }
+  .explanation.ko { background: rgba(231,76,60,0.1); border-left: 3px solid #e74c3c; color: #f5b7b1; }
+
+  .next-btn { display: block; width: 100%; padding: 16px; border: none; border-radius: 14px; background: linear-gradient(135deg, #8e44ad, #2980b9); color: white; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 16px; transition: opacity 0.2s; }
+  .next-btn:hover { opacity: 0.88; }
+
+  .result-screen { text-align: center; padding: 40px 20px; display: none; }
+  .result-screen.show { display: block; }
+  .result-emoji { font-size: 72px; margin-bottom: 16px; }
+  .result-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .result-score { font-size: 48px; font-weight: 800; background: linear-gradient(135deg, #8e44ad, #2980b9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 16px 0; }
+  .result-detail { color: rgba(255,255,255,0.6); font-size: 16px; margin-bottom: 30px; line-height: 1.6; }
+  .result-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+  .stat { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; }
+  .stat-val { font-size: 28px; font-weight: 700; }
+  .stat-val.green { color: #27ae60; }
+  .stat-val.red { color: #e74c3c; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .restart-btn { display: inline-block; padding: 16px 40px; border: none; border-radius: 30px; background: linear-gradient(135deg, #8e44ad, #2980b9); color: white; font-size: 17px; font-weight: 700; cursor: pointer; text-decoration: none; }
+
+  .start-screen { text-align: center; padding: 40px 20px; }
+  .start-screen h2 { font-size: 24px; margin-bottom: 12px; }
+  .start-screen p { color: rgba(255,255,255,0.6); font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
+  .start-btn { display: inline-block; padding: 16px 48px; border: none; border-radius: 30px; background: linear-gradient(135deg, #8e44ad, #2980b9); color: white; font-size: 18px; font-weight: 700; cursor: pointer; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html">← Indice</a>
+  <h1>📐 Quiz Misto U2 + U3</h1>
+</div>
+
+<div class="container">
+
+  <!-- START SCREEN -->
+  <div class="start-screen" id="startScreen">
+    <div class="header" style="margin-bottom:0;">
+      <h2>🎯 Quiz Geometria Misto</h2>
+      <p>U2 — Enti Geometrici + U3 — Angoli e Rette</p>
+      <div class="badges">
+        <span class="badge u2">U2 — 7 domande</span>
+        <span class="badge u3">U3 — 13 domande</span>
+      </div>
+    </div>
+    <p style="margin-top: 20px; color: rgba(255,255,255,0.55); font-size: 14px;">20 domande miste da entrambe le unità.<br>Click sulla risposta giusta — spiegazione inclusa!</p>
+    <button class="start-btn" onclick="startQuiz()" style="margin-top: 24px;">🏁 Inizia il Quiz!</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="progress-text" id="progressText">Domanda 1 / 20</div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+    <div id="questionContainer"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="result-screen" id="resultScreen">
+    <div class="result-emoji" id="resultEmoji">🌟</div>
+    <div class="result-title" id="resultTitle">Fantastico!</div>
+    <div class="result-score" id="resultScore"></div>
+    <div class="result-detail" id="resultDetail"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <a href="index.html" class="restart-btn">← Torna all'Indice</a>
+    <button class="restart-btn" onclick="restartQuiz()" style="margin-left: 12px;">🔄 Riprova</button>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  // U2 — Enti Geometrici Fondamentali
+  {
+    u: "u2", q: "La Geometria studia:", o: ["Solo i numeri", "La forma, l'estensione e la posizione degli oggetti", "Solo le distanze sulla Terra", "Il movimento dei pianeti"], c: 1,
+    e: "La Geometria studia le forme, le dimensioni e la posizione degli oggetti nel piano e nello spazio. Gli enti fondamentali sono: punto, retta e piano."
+  },
+  {
+    u: "u2", q: "Quante dimensioni ha il PUNTO?", o: ["Una", "Due", "Zero", "Tre"], c: 2,
+    e: "Il punto è infinitamente piccolo — non ha lunghezza, larghezza né spessore. Ha ZERO dimensioni."
+  },
+  {
+    u: "u2", q: "Come si indica un punto in geometria?", o: ["Con una lettera minuscola (a, b, r)", "Con una lettera maiuscola (A, B, C)", "Con un numero (1, 2, 3)", "Con una lettera greca (α, β)"], c: 1,
+    e: "I punti si indicano con lettere MAIUSCOLE: A, B, C, F… Le rette invece si indicano con lettere minuscole (a, b, r) e i piani con lettere greche (α, β)."
+  },
+  {
+    u: "u2", q: "Per DUE punti passa/passano:", o: ["Infinite rette", "Una e una sola retta", "Nessuna retta", "Solo una semiretta"], c: 1,
+    e: "Secondo il 2° Assioma di Euclide: per due punti distinti passa una e una sola retta. È una delle regole fondamentali della geometria!"
+  },
+  {
+    u: "u2", q: "Un SEGMENTO è:", o: ["Una retta senza inizio né fine", "La parte di retta compresa tra due punti", "Un punto infinitamente piccolo", "Un piano senza limiti"], c: 1,
+    e: "Un segmento è la parte di retta compresa tra due punti, chiamati 'estremi'. Si indica con le lettere degli estremi, ad esempio: segmento AB."
+  },
+  {
+    u: "u2", q: "Due segmenti che hanno solo un estremo in comune si dicono:", o: ["Adiacenti", "Congruenti", "Consecutivi", "Paralleli"], c: 2,
+    e: "Consecutivi = un estremo in comune. Adiacenti = consecutivi + sulla stessa retta. Congruenti = stessa lunghezza. Paralleli = nessun punto in comune."
+  },
+  {
+    u: "u2", q: "Due segmenti sulla stessa retta, con un estremo in comune, si dicono:", o: ["Consecutivi", "Adiacenti", "Congruenti", "Incidenti"], c: 1,
+    e: "Adiacenti = consecutivi + sulla stessa retta. Sono consecutivi se hanno solo un estremo in comune, ma per essere 'adiacenti' devono anche stare sulla stessa retta (formando un angolo piatto)."
+  },
+  // U3 — Angoli e Rette
+  {
+    u: "u3", q: "Un angolo RETTO misura:", o: ["45°", "180°", "90°", "360°"], c: 2,
+    e: "L'angolo retto misura esattamente 90° — è l'angolo che forma una croce perfetta, come l'angolo di un quaderno!"
+  },
+  {
+    u: "u3", q: "Un angolo ACUTO è:", o: ["Maggiore di 90°", "Uguale a 90°", "Minore di 90°", "Uguale a 180°"], c: 2,
+    e: "Acuto significa 'stretto' — è un angolo minore di 90°. Esempi: 30°, 45°, 60°, 75°."
+  },
+  {
+    u: "u3", q: "Un angolo OTTUSO è:", o: ["Minore di 90°", "Uguale a 90°", "Maggiore di 90° e minore di 180°", "Uguale a 180°"], c: 2,
+    e: "Ottuso significa 'aperto' — è maggiore di 90° ma minore di 180°. Esempi: 100°, 120°, 150°."
+  },
+  {
+    u: "u3", q: "Due angoli COMPLEMENTARI summano a:", o: ["180°", "360°", "90°", "270°"], c: 2,
+    e: "Complementari = la somma è 90° (per arrivare all'angolo retto). Supplementari = 180° (per arrivare all'angolo piatto)."
+  },
+  {
+    u: "u3", q: "Due angoli SUPPLEMENTARI summano a:", o: ["90°", "180°", "360°", "45°"], c: 1,
+    e: "Supplementari = la loro somma è 180° (un angolo piatto). Complementari = 90°."
+  },
+  {
+    u: "u3", q: "La BISETTRICE di un angolo:", o: ["Raddoppia l'angolo", "Lo divide in due parti uguali", "Lo triplica", "Lo annulla"], c: 1,
+    e: "La bisettrice è la semiretta che parte dal vertice e divide l'angolo in due angoli congruenti (uguali): AV̂B = BV̂C."
+  },
+  {
+    u: "u3", q: "Due rette sono PERPENDICOLARI quando:", o: ["Non hanno punti in comune", "Formano 4 angoli retti (90°)", "Sono sulla stessa retta", "Sono parallele"], c: 1,
+    e: "Due rette incidenti che formano 4 angoli da 90° si dicono perpendicolari. Si scrive: r ⊥ s."
+  },
+  {
+    u: "u3", q: "Due rette PARALLELE:", o: ["Si incontrano in un punto", "Hanno un estremo in comune", "Non hanno nessun punto in comune", "Formano 4 angoli retti"], c: 2,
+    e: "Due rette parallele non si incontrano mai — non hanno nessun punto in comune. Si scrive: a // b."
+  },
+  {
+    u: "u3", q: "Gli angoli OPPOSTI AL VERTICE sono:", o: ["Sempre complementari", "Sempre congruenti (uguali)", "Sempre supplementari", "Sempre un angolo giro"], c: 1,
+    e: "Gli angoli opposti al vertice, formati da due rette incidenti, sono sempre congruenti: α = γ e β = δ."
+  },
+  {
+    u: "u3", q: "Se α = 35°, quanto misura il suo complementare?", o: ["145°", "55°", "325°", "90°"], c: 1,
+    e: "Complementare significa che la somma è 90°. Quindi: 90° − 35° = 55°."
+  },
+  {
+    u: "u3", q: "Se α = 70°, quanto misura il suo supplementare?", o: ["290°", "20°", "110°", "180°"], c: 2,
+    e: "Supplementare significa che la somma è 180°. Quindi: 180° − 70° = 110°."
+  },
+  {
+    u: "u3", q: "Due RETTE INCIDENTI hanno:", o: ["Nessun punto in comune", "Un solo punto in comune", "Due punti in comune", "Tutti i punti in comune"], c: 1,
+    e: "Due rette incidenti si incrociano in un solo punto — il punto di intersezione. Se si incontrassero in più punti sarebbero la stessa retta!"
+  },
+  {
+    u: "u3", q: "Due ANGLI ADIACENTI sono anche sempre:", o: ["Opposti al vertice", "Congruenti", "Consecutivi", "Esplementari"], c: 2,
+    e: "Gli angoli adiacenti sono un caso speciale di angoli consecutivi: hanno il vertice e un lato in comune, e sommano a 180°. Quindi sono prima di tutto consecutivi!"
+  },
+  {
+    u: "u3", q: "Un angolo GIRO misura:", o: ["90°", "180°", "360°", "270°"], c: 2,
+    e: "L'angolo giro è un angolo di 360° — un giro completo. L'angolo nullo è 0°. L'angolo piatto è 180°."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let shuffled = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  shuffled = shuffle(questions);
+  current = 0;
+  score = 0;
+  answered = false;
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.remove('show');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = shuffled[current];
+  const pct = Math.round((current / shuffled.length) * 100);
+  document.getElementById('progressText').textContent = `Domanda ${current + 1} / ${shuffled.length}`;
+  document.getElementById('progressBar').style.width = pct + '%';
+
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = `
+    <div class="question-card">
+      <div class="question-meta">
+        <span class="q-badge ${q.u}">${q.u === 'u2' ? 'U2 — Enti Geometrici' : 'U3 — Angoli e Rette'}</span>
+        <span class="question-num">#${current + 1}</span>
+      </div>
+      <div class="question-text">${q.q}</div>
+      <div class="options">
+        ${q.o.map((opt, i) => `
+          <div class="opt" onclick="selectAnswer(${i})">
+            <span class="opt-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </div>`).join('')}
+      </div>
+      <div class="explanation ${q.u}" id="explanation">${q.e}</div>
+    </div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">${current < shuffled.length - 1 ? 'Prossima Domanda →' : 'Vedi Risultati 🎉'}</button>
+  `;
+  document.getElementById('questionContainer').innerHTML = html;
+}
+
+function selectAnswer(i) {
+  if (answered) return;
+  answered = true;
+  const q = shuffled[current];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach((o, idx) => {
+    o.classList.add('disabled');
+    if (idx === q.c) o.classList.add('correct');
+    if (idx === i && i !== q.c) o.classList.add('wrong');
+  });
+  if (i === q.c) score++;
+
+  const exp = document.getElementById('explanation');
+  exp.classList.add('show');
+  exp.classList.remove('ok', 'ko');
+  exp.classList.add(i === q.c ? 'ok' : 'ko');
+  exp.textContent = q.e;
+
+  document.getElementById('nextBtn').style.display = 'block';
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= shuffled.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quizScreen').classList.add('hidden');
+  const pct = Math.round(score / shuffled.length * 100);
+  const emoji = pct >= 90 ? '🏆' : pct >= 75 ? '🌟' : pct >= 60 ? '👍' : pct >= 40 ? '📚' : '💪';
+  const title = pct >= 90 ? 'Straordinario!' : pct >= 75 ? 'Ottimo lavoro!' : pct >= 60 ? 'Buon risultato!' : pct >= 40 ? 'Ci sei quasi!' : 'Non fermarti!';
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultScore').textContent = `${score} / ${shuffled.length}`;
+  document.getElementById('resultDetail').textContent = `Hai risposto correttamente a ${score} domande su ${shuffled.length}. ${pct >= 75 ? 'La geometria non ha più segreti per te!' : pct >= 50 ? 'Buona base — continua a ripassare!' : 'Non male! Ripassa ancora un po\' e ritenta.'}`;
+  document.getElementById('resultStats').innerHTML = `
+    <div class="stat"><div class="stat-val green">${score}</div><div class="stat-label">Corrette</div></div>
+    <div class="stat"><div class="stat-val red">${shuffled.length - score}</div><div class="stat-label">Sbagliate</div></div>
+  `;
+  document.getElementById('resultScreen').classList.add('show');
+}
+
+function restartQuiz() {
+  document.getElementById('resultScreen').classList.remove('show');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  shuffled = shuffle(questions);
+  current = 0;
+  score = 0;
+  answered = false;
+  renderQuestion();
+}
+</script>
+</body>
+</html>
