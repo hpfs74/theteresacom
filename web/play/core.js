@@ -49,15 +49,26 @@
   ];
 
   // Rotating third quest: study pages on theteresa.com + generic tasks.
+  // auto: true → the page reports completion via /play/xp.js (no self-reported "Fatto!" button).
+  // Math pages appear twice so geometry comes up more often.
   var ROTATING = [
-    { id: 'q-geo-misto',   label: 'Quiz: geometria mista',        href: '/geometria-misto-quiz.html' },
-    { id: 'q-storia-quiz', label: 'Quiz: storia',                 href: '/futures-storia-quiz.html' },
-    { id: 'q-storia-fc',   label: 'Flashcard di storia',          href: '/futures-storia-flashcards.html' },
-    { id: 'q-trapezi',     label: 'Ripassa i trapezi',            href: '/geometria-trapezi.html' },
-    { id: 'q-parall',      label: 'Ripassa i parallelogrammi',    href: '/geometria-parallelogrammi.html' },
-    { id: 'q-mindmap',     label: 'Mappa mentale di storia',      href: '/futures-storia-mindmap.html' },
-    { id: 'q-leggi',       label: 'Leggi 20 minuti un libro',     href: null },
-    { id: 'q-compiti',     label: 'Finisci i compiti di oggi',    href: null }
+    { id: 'q-geo-misto',   label: 'Quiz: geometria mista',            href: '/geometria-misto-quiz.html', auto: true },
+    { id: 'q-trapezi',     label: 'Quiz: i trapezi',                  href: '/geometria-trapezi.html', auto: true },
+    { id: 'q-parall',      label: 'Quiz: i parallelogrammi',          href: '/geometria-parallelogrammi.html', auto: true },
+    { id: 'q-geo-u2',      label: 'Quiz: geometria U2',               href: '/geometria-u2.html', auto: true },
+    { id: 'q-geo-u3',      label: 'Quiz: geometria U3',               href: '/geometria-u3.html', auto: true },
+    { id: 'q-geo-misto2',  label: 'Quiz: geometria mista',            href: '/geometria-misto-quiz.html', auto: true },
+    { id: 'q-trapezi2',    label: 'Quiz: i trapezi',                  href: '/geometria-trapezi.html', auto: true },
+    { id: 'q-storia-quiz', label: 'Quiz: storia',                     href: '/futures-storia-quiz.html', auto: true },
+    { id: 'q-comuni',      label: 'Quiz: la società comunale',        href: '/societa-comunale.html', auto: true },
+    { id: 'q-chiesa',      label: 'Quiz: la Chiesa nel Medioevo',     href: '/chiesa-medioevo.html', auto: true },
+    { id: 'q-cellula',     label: 'Quiz: la cellula',                 href: '/scienze-u1-cellula.html', auto: true },
+    { id: 'q-materia',     label: 'Quiz: la materia',                 href: '/scienze-a-u2-materia.html', auto: true },
+    { id: 'q-grammatica',  label: 'Quiz: gli aggettivi',              href: '/grammatica-aggettivi.html', auto: true },
+    { id: 'q-odissea',     label: "Quiz: l'Odissea",                  href: '/epica-odissea.html', auto: true },
+    { id: 'q-storia-fc',   label: 'Flashcard di storia',              href: '/futures-storia-flashcards.html' },
+    { id: 'q-leggi',       label: 'Leggi 20 minuti un libro',         href: null },
+    { id: 'q-compiti',     label: 'Finisci i compiti di oggi',        href: null }
   ];
 
   var TYPES = {
@@ -160,7 +171,7 @@
     var list = [
       { id: 'piano', icon: '🎹', label: 'Suona il piano 15 minuti', progress: Math.min(piano, RULES.questTargetMin), target: RULES.questTargetMin, done: piano >= RULES.questTargetMin, timer: 'piano' },
       { id: 'math',  icon: '➗', label: 'Matematica 15 minuti',     progress: Math.min(math, RULES.questTargetMin),  target: RULES.questTargetMin, done: math >= RULES.questTargetMin,  timer: 'math' },
-      { id: rot.id,  icon: '📚', label: rot.label, href: rot.href, progress: rotDone ? 1 : 0, target: 1, done: rotDone, manual: true }
+      { id: rot.id,  icon: rot.auto ? '📝' : '📚', label: rot.label, href: rot.href, progress: rotDone ? 1 : 0, target: 1, done: rotDone, manual: !rot.auto, auto: !!rot.auto }
     ];
     var bonusGiven = eventsOn(s, day).some(function (e) { return e.type === 'bonus'; });
     return { day: day, list: list, allDone: list.every(function (q) { return q.done; }), bonusGiven: bonusGiven };
@@ -226,6 +237,7 @@
     var day = dayKey(now);
     if (eventsOn(s, day).some(function (e) { return e.ref === questId; })) return [];
     var rot = ROTATING.filter(function (r) { return r.id === questId; })[0];
+    if (rot && rot.auto) return [];   // auto quests only complete by actually finishing the page
     var ev = push(s, { type: 'plan', ref: questId, xp: RULES.planXp, label: rot ? rot.label : questId, ts: now });
     return [ev].concat(settle(s, now));
   }

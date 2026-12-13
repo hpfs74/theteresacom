@@ -82,6 +82,7 @@
       var pct = Math.round(100 * x.progress / x.target);
       var label = x.href ? '<a href="' + esc(x.href) + '">' + esc(x.label) + ' ↗</a>' : esc(x.label);
       var right = x.done ? '<div class="q-check">✅</div>'
+        : x.auto ? '<a class="btn small" href="' + esc(x.href) + '">Vai ↗</a>'
         : x.manual ? '<button class="btn small" data-manual="' + esc(x.id) + '">Fatto!</button>'
         : '<div class="q-xp">' + x.progress + '/' + x.target + ' min</div>';
       return '<div class="quest' + (x.done ? ' done' : '') + '"><div class="q-icon">' + x.icon + '</div>' +

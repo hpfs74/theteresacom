@@ -23,13 +23,24 @@ test('quest bonus once when all 3 daily quests are done', () => {
   BP.logTimer(s, 'math', 15, at(day));
   const q = BP.quests(s, day);
   assert.equal(q.allDone, false);
-  BP.completeManualQuest(s, q.list[2].id, at(day));
+  const rot = q.list[2];
+  const finishRot = () => rot.auto
+    ? BP.logStudy(s, 'quiz', rot.href.replace(/^\/|\.html$/g, ''), 5, 10, 'Quiz', at(day))
+    : BP.completeManualQuest(s, rot.id, at(day));
+  finishRot();
   assert.equal(BP.quests(s, day).allDone, true);
   const bonus = s.events.filter(e => e.type === 'bonus');
   assert.equal(bonus.length, 1);
-  BP.completeManualQuest(s, q.list[2].id, at(day));   // repeat does nothing
+  finishRot();   // repeat never re-awards the bonus
   assert.equal(s.events.filter(e => e.type === 'bonus').length, 1);
-  assert.equal(BP.totalXp(s), 10 + 10 + 5 + 20);
+  const rotXp = rot.auto ? 15 + 7 : 5;   // quiz 10+5 correct, repeat at half; manual quest 5 once
+  assert.equal(BP.totalXp(s), 10 + 10 + rotXp + 20);
+});
+
+test('auto quests cannot be self-reported with "Fatto!"', () => {
+  const s = fresh();
+  assert.deepEqual(BP.completeManualQuest(s, 'q-trapezi', at('2027-01-11')), []);
+  assert.equal(s.events.length, 0);
 });
 
 test('streak counts days, freezes one gap per week, awards milestones once', () => {
