@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a1147">
+<meta name="robots" content="noindex">
+<title>🎮 Battle Pass — Teresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="hud">
+    <div class="hud-top">
+      <div class="avatar" id="avatar">🦸‍♀️</div>
+      <div class="who">
+        <div class="name" id="player-name">Teresa</div>
+        <div class="season" id="season-name"></div>
+      </div>
+      <div class="chips">
+        <div class="chip streak" id="chip-streak" title="Serie di giorni">🔥 <b id="streak">0</b></div>
+        <div class="chip coins" title="Monete">🪙 <b id="coins">0</b></div>
+      </div>
+    </div>
+    <div class="tierbar">
+      <div class="tier-badge"><span>TIER</span><b id="tier">0</b></div>
+      <div class="bar"><div class="fill" id="tier-fill"></div><div class="bar-label" id="tier-label"></div></div>
+      <div class="tier-next" id="tier-next">1</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- OGGI -->
+    <section class="tab active" id="tab-oggi">
+      <h2 class="h">Missioni del giorno</h2>
+      <div id="quests"></div>
+      <div class="bonus-hint" id="bonus-hint"></div>
+
+      <h2 class="h">Timer</h2>
+      <div class="timer card" id="timer">
+        <div class="timer-pick" id="timer-pick">
+          <button class="btn big piano" data-start="piano">🎹 Piano</button>
+          <button class="btn big math" data-start="math">➗ Matematica</button>
+        </div>
+        <div class="timer-run hidden" id="timer-run">
+          <div class="timer-what" id="timer-what"></div>
+          <div class="timer-clock" id="timer-clock">00:00</div>
+          <div class="timer-xp" id="timer-xp">+0 XP</div>
+          <button class="btn big stop" id="timer-stop">⏹ Stop</button>
+          <button class="link" id="timer-cancel">annulla</button>
+        </div>
+        <div class="timer-today" id="timer-today"></div>
+      </div>
+
+      <div class="streak-card card" id="streak-card"></div>
+    </section>
+
+    <!-- PASS -->
+    <section class="tab" id="tab-pass">
+      <h2 class="h">Battle Pass</h2>
+      <p class="sub" id="pass-sub"></p>
+      <div class="track" id="track"></div>
+    </section>
+
+    <!-- NEGOZIO -->
+    <section class="tab" id="tab-shop">
+      <h2 class="h">Negozio</h2>
+      <p class="sub">Spendi le monete. Mamma o papà devono approvare.</p>
+      <div id="shop"></div>
+      <h2 class="h small">Le mie richieste</h2>
+      <div id="requests"></div>
+      <button class="btn ghost parent-btn" id="parent-open">🔒 Area genitori</button>
+    </section>
+
+    <!-- DIARIO -->
+    <section class="tab" id="tab-log">
+      <h2 class="h">Diario</h2>
+      <div class="stats" id="stats"></div>
+      <div id="log"></div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button class="tabbtn active" data-tab="oggi"><span>🎯</span>Oggi</button>
+    <button class="tabbtn" data-tab="pass"><span>🏆</span>Pass</button>
+    <button class="tabbtn" data-tab="shop"><span>🛒</span>Negozio</button>
+    <button class="tabbtn" data-tab="log"><span>📜</span>Diario</button>
+  </nav>
+</div>
+
+<!-- overlays -->
+<div class="toast" id="toast"></div>
+<div class="overlay hidden" id="levelup">
+  <canvas id="confetti"></canvas>
+  <div class="levelup-box">
+    <div class="lu-small">TIER SBLOCCATO</div>
+    <div class="lu-big" id="lu-tier">5</div>
+    <div class="lu-reward" id="lu-reward"></div>
+    <button class="btn big" id="lu-ok">Grande! 🎉</button>
+  </div>
+</div>
+<div class="overlay hidden" id="parent">
+  <div class="sheet">
+    <div class="sheet-head"><b>Area genitori</b><button class="link" id="parent-close">chiudi ✕</button></div>
+    <div id="parent-body"></div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
